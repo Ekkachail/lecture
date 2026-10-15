@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+<meta name="description" content="ค้นหาที่นั่งสอบ 252110-1 Introduction to Mathematics (กลุ่ม 3)">
+<title>ผังที่นั่งสอบ 252110-1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #1b2130;
+    --muted: #6b7385;
+    --line: #e3e6ee;
+    --colA: #ffffff;
+    --colB: #e1e9fd;
+    --colA-text: #3a4256;
+    --colB-text: #2b3a66;
+    --label: #8a91a3;
+    --accent: #2f5bea;
+    --accent-soft: #e4ebff;
+    --hit: #e5484d;
+    --hit-soft: #ffe6e6;
+    --special: #d98b00;
+    --head-a: #0f766e;
+    --head-b: #14a394;
+    --empty: transparent;
+    --shadow: 0 1px 2px rgba(20,30,60,.06), 0 4px 16px rgba(20,30,60,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1117; --surface: #161b24; --text: #e8ebf2; --muted: #9098aa; --line: #262d3a;
+      --colA: #1c222d; --colB: #22304d; --colA-text: #c6ccd8; --colB-text: #c9d6ff;
+      --label: #6f788b; --accent: #7c9cff; --accent-soft: #1e2a4a;
+      --hit: #ff6369; --hit-soft: #3a1d22; --special: #ffb224; --head-a: #0f766e; --head-b: #179d8f;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1117; --surface: #161b24; --text: #e8ebf2; --muted: #9098aa; --line: #262d3a;
+    --colA: #1c222d; --colB: #22304d; --colA-text: #c6ccd8; --colB-text: #c9d6ff;
+    --label: #6f788b; --accent: #7c9cff; --accent-soft: #1e2a4a;
+    --hit: #ff6369; --hit-soft: #3a1d22; --special: #ffb224; --head-a: #0f766e; --head-b: #179d8f;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- header + search ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0 12px;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+  .title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  h1 { font-size: 1.05rem; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+  .sub { font-size: .78rem; color: var(--muted); margin: 0; }
+  .count { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+  .count b { color: var(--text); font-weight: 600; }
+
+  .search { position: relative; }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+  .search input {
+    width: 100%; font: inherit; font-size: 16px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 44px 12px 42px; outline: none; box-shadow: var(--shadow);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 34px; height: 34px; border: 0; border-radius: 10px; background: transparent;
+    color: var(--muted); font-size: 18px; cursor: pointer; display: none;
+  }
+  .clear.show { display: block; }
+
+  /* ---------- results ---------- */
+  #results { margin-top: 10px; }
+  #results:empty { display: none; }
+  .list { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); max-height: 46vh; overflow-y: auto; }
+  .item {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 10px 14px; background: none; border: 0; border-bottom: 1px solid var(--line);
+    font: inherit; color: inherit; cursor: pointer;
+  }
+  .item:last-child { border-bottom: 0; }
+  .item:active { background: var(--accent-soft); }
+  .item .no { flex: 0 0 auto; min-width: 40px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .item .nm { flex: 1; min-width: 0; }
+  .item .nm div:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .nm div:last-child { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .item .pos { font-size: .78rem; color: var(--muted); white-space: nowrap; text-align: right; }
+  .empty-msg { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+    padding: 14px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center;
+  }
+  .card .big {
+    grid-row: span 2; width: 64px; height: 64px; border-radius: 14px; background: var(--hit); color: #fff;
+    display: grid; place-items: center; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .card .who { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .card .meta { font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chips { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .chip { font-size: .82rem; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .chip.alt { background: var(--hit-soft); color: var(--hit); }
+
+  /* ---------- seating map ---------- */
+  main { padding: 16px 0 40px; }
+
+  .map { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px 6px 12px; box-shadow: var(--shadow); }
+  .grid {
+    --cell: minmax(0, 1fr);
+    display: grid; grid-template-columns: 22px repeat(11, var(--cell)) 22px;
+    gap: 3px; align-items: stretch;
+  }
+  .grid > div { display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+  .rl { font-size: 11px; color: var(--label); font-weight: 600; }
+  .ch, .corner {
+    position: sticky; top: var(--hh, 0px); z-index: 5; align-self: start;
+    box-shadow: 0 -6px 0 5px var(--surface), 0 4px 0 3px var(--surface);
+  }
+  .ch { font-size: 12px; font-weight: 700; padding: 5px 0; border-radius: 6px; color: #fff; }
+  .ch.a { background: var(--head-a); }
+  .ch.b { background: var(--head-b); }
+  .corner { font-size: 9px; color: var(--label); background: var(--surface); padding: 6px 0; }
+
+  .seat {
+    aspect-ratio: 1 / 1; border-radius: 6px; font-size: clamp(10px, 2.9vw, 14px); font-weight: 600;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+    transition: transform .15s, background .15s, color .15s;
+    position: relative;
+  }
+  .seat.a { background: var(--colA); color: var(--colA-text); border: 1px solid var(--line); }
+  .seat.b { background: var(--colB); color: var(--colB-text); border: 1px solid transparent; }
+  .seat.none { cursor: default; background: transparent; border: 1px dashed var(--line); }
+  .seat.hit {
+    background: var(--hit) !important; color: #fff !important; border-color: var(--hit) !important;
+    transform: scale(1.18); z-index: 2; box-shadow: 0 0 0 3px var(--hit-soft), 0 6px 16px rgba(229,72,77,.45);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .rl.hit { color: var(--hit) !important; }
+  .ch.hit { background: var(--hit) !important; }
+  .grid.dim .seat:not(.hit) { opacity: .45; }
+  .grid.dim .seat.row-on:not(.hit), .grid.dim .seat.col-on:not(.hit) { opacity: .85; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px var(--hit-soft), 0 6px 16px rgba(229,72,77,.45); } }
+  @media (prefers-reduced-motion: reduce) { .seat.hit { animation: none; } }
+
+  .front { display: grid; grid-template-columns: 22px repeat(11, minmax(0,1fr)) 22px; gap: 3px; margin-top: 10px; }
+  .door {
+    grid-column: 2 / span 2; font-size: 11px; font-weight: 600; text-align: center;
+    border: 1.5px dashed var(--special); color: var(--special); border-radius: 8px; padding: 6px 2px;
+  }
+  .stage {
+    margin-top: 8px; text-align: center; font-weight: 700; letter-spacing: .12em; font-size: .85rem;
+    padding: 12px; border-radius: 12px; background: var(--text); color: var(--bg);
+  }
+  .hint { text-align: center; font-size: .78rem; color: var(--muted); margin-top: 14px; }
+  footer { text-align: center; font-size: .72rem; color: var(--muted); padding: 0 16px 28px; }
+
+  @media (min-width: 640px) {
+    .grid, .front { gap: 5px; }
+    .map { padding: 16px 12px; }
+    h1 { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="title">
+      <div>
+        <h1>ผังที่นั่งสอบ</h1>
+        <p class="sub">252110-1 Introduction to Mathematics · กลุ่ม 3</p>
+        <p class="sub">ปราบไตรจักร 32 · 16 ต.ค. 69 · 08:00–11:00 น.</p>
+      </div>
+      <div class="count">ทั้งหมด <b id="total">0</b> คน</div>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+             placeholder="ค้นหาชื่อ นามสกุล หรือรหัสนิสิต" aria-label="ค้นหาที่นั่ง">
+      <button class="clear" id="clear" aria-label="ล้างคำค้นหา">✕</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="map">
+    <div class="grid" id="grid" role="grid" aria-label="ผังที่นั่งสอบ"></div>
+    <div class="front"><div class="door">ประตู</div></div>
+    <div class="stage">เวที · หน้าห้อง</div>
+  </div>
+  <p class="hint">แตะที่โต๊ะเพื่อดูชื่อ · เลขซ้าย/ขวา = แถว · เลขบน = หลัก</p>
+</main>
+
+<footer>ตรวจสอบชื่อและเลขที่นั่งอีกครั้งก่อนเข้าห้องสอบ</footer>
+
+<script>
+  // [ลำดับที่ตามใบเซ็นชื่อ, รหัสนิสิต, ชื่อ-นามสกุล]
+  // ห้องปราบไตรจักร 32 ลำดับ 1–191 (ตัดผู้ถอน/ไม่มีสิทธิสอบออก) + นิสิตย้ายห้องจากใบเซ็นชื่ออีก 2 ใบ (ลำดับ 1–2 ของแต่ละใบ จึงมีเลขซ้ำ)
+  const roster = [
+    [1, "69162754", "กัญญาภัค มูลจะคำ"],
+    [1, "69381469", "สิริภูมิ บุญเรือง"],
+    [1, "69381155", "ญานิสา เอี่ยมศิริ"],
+    [2, "69162785", "จิรวัฒน์ พากเพียร"],
+    [2, "69381490", "อภิรักษ์ พะโยม"],
+    [2, "69381346", "พรชนก ใจตรง"],
+    [3, "69162815", "ชนมวัต จรียะธนา"],
+    [5, "69162839", "ณัฐภัทร สุวรรณ์"],
+    [6, "69162853", "เตชินี บุญพรม"],
+    [7, "69162860", "ธนกร สร้อยนาค"],
+    [8, "69162877", "ธนัชพร พิลาศจิตร"],
+    [9, "69162884", "ธัญพิชชา จ่อนด้วง"],
+    [10, "69162907", "บัณทัต ดีสุด"],
+    [11, "69162914", "บุญสิตา ตั้งใจ"],
+    [12, "69162921", "ประสบโชค ทวนทัย"],
+    [13, "69162938", "ปัณณวัฒน์ มะโนน้อม"],
+    [14, "69162945", "ปานตะวัน สาระศาลิน"],
+    [15, "69162976", "พัชรพล แก้วป้องปก"],
+    [16, "69162990", "เพชรอัปสร ยิ้มแจ้ง"],
+    [17, "69163003", "แพรวพรรณ เสือสนธิ์"],
+    [18, "69163010", "ภูมิภัทร วิลัยเลิศ"],
+    [19, "69163027", "ภูริภัทร อรินทร์"],
+    [20, "69163034", "ยุวาธิดา สุขโชติ"],
+    [21, "69163041", "รวินท์นิภา บุญทศ"],
+    [22, "69163072", "วสุธิดา นุ่มตูม"],
+    [23, "69163089", "วิชญาพร ธูปหอม"],
+    [26, "69163119", "สิภาวดี กล่ำเจริญ"],
+    [27, "69163133", "สุทัศน์ น่วมยิ้ม"],
+    [28, "69163157", "อนุชิต กองสิน"],
+    [29, "69163164", "อริยะ อุตมกูล"],
+    [30, "69163171", "กันยรัตน์ ทิพย์แหร่ม"],
+    [31, "69163188", "กิตติพศ คตสุข"],
+    [33, "69163201", "โกจนะ แก้วอ่ำ"],
+    [34, "69163218", "จันทกานติ์ อยู่อ่อน"],
+    [35, "69163225", "จิราพัชร ภู่ห้อย"],
+    [36, "69163232", "ชณิตา รัดบ้านด่าน"],
+    [37, "69163249", "ชลิตา คำอยู่"],
+    [38, "69163256", "ชาลิณี อยู่จันทร์"],
+    [39, "69163263", "ฐิติพร ผาเมืองปักษ์"],
+    [40, "69163270", "ณัฐวุฒิ ไทยานันท์"],
+    [41, "69163287", "ตั้งปณิธาน พิมเสน"],
+    [42, "69163294", "ธนากร ตันตระกูล"],
+    [43, "69163300", "ธิดารัตน์ เกิดพงษ์"],
+    [45, "69163324", "นันธิญา ยอยยิ้ม"],
+    [46, "69163331", "นุจรี ยินดี"],
+    [48, "69163355", "บุษยมาส เอี่ยมประสิทธิ์"],
+    [49, "69163362", "ปฏิภาณ พลชา"],
+    [51, "69163386", "เปรมฤทัย จันทร์เพ็ชร"],
+    [53, "69163409", "พัศฎางค์ คำมาสาร"],
+    [54, "69163416", "พิมพ์นภา แก้วกันดา"],
+    [55, "69163423", "พีรพัฒน์ ธาตุทะเล"],
+    [56, "69163454", "รัฐพร จอนเอม"],
+    [57, "69163461", "วรพงศ์ บัวมาก"],
+    [58, "69163478", "วรรณิศา หมูเทพ"],
+    [59, "69163485", "วรัญญา เอื้อนยศ"],
+    [61, "69163515", "สหรัฐ วงษ์วาท"],
+    [70, "69380011", "กนกวรรณ ลือชา"],
+    [71, "69380028", "กฤษณี ทิศขันธ์"],
+    [72, "69380035", "กัญญาภัทร ชาติบุตร"],
+    [73, "69380042", "กัลยา ชิณพงษ์"],
+    [74, "69380059", "เกณิกา สังขรัตน์"],
+    [75, "69380066", "จิรวัฒน์ กาฬเกตุ"],
+    [76, "69380073", "จิราวรรณ บรรหาร"],
+    [77, "69380080", "ชญาภรณ์ จันทะคีรี"],
+    [78, "69380097", "ญาณิศา เกษร"],
+    [79, "69380103", "ณัฐกิตติ ปานสมบัติ"],
+    [80, "69380110", "ณัฐนัย ญาวิชัย"],
+    [81, "69380127", "ณัฐวัศ สารีคำ"],
+    [82, "69380134", "ณิชคุณ อ่อนวอน"],
+    [83, "69380141", "ดรัลพร บุตรหรั่ง"],
+    [84, "69380158", "ธนกฤต แสงแก้ว"],
+    [85, "69380165", "ธนภัทร งงงวย"],
+    [86, "69380172", "ธฤตวัน จันทร์เจริญ"],
+    [87, "69380189", "ธัญดา พรหมเมศ"],
+    [88, "69380196", "ธันยารัตน์ ปลิกแสง"],
+    [89, "69380202", "นภัทร ยาวิชัย"],
+    [90, "69380219", "นันท์นภัส ใฝ่เภสัช"],
+    [91, "69380226", "นันท์นภัส โทนทอง"],
+    [92, "69380233", "เบญจวรรณ วงศ์วานิช"],
+    [93, "69380240", "ปราณปริยา ใจสำริด"],
+    [94, "69380257", "ปารณัฒ อิ่มกุลรัชต์"],
+    [95, "69380264", "ปุญช์กนก เรืองจุ้ย"],
+    [96, "69380271", "ปุริมปรัชญ์ จันทร์ต๊ะมูล"],
+    [97, "69380288", "พงศกร ตันตุลา"],
+    [98, "69380295", "พชร ไทยกล้า"],
+    [99, "69380301", "พนิตนันท์ วงษ์ที"],
+    [100, "69380318", "พรประภา สิงห์สม"],
+    [101, "69380325", "พัชรี สุขแก้ว"],
+    [102, "69380332", "พีรภัทร พรมขันตี"],
+    [103, "69380349", "พุฒิชัย ตั้งภูเขียว"],
+    [104, "69380356", "เพชรมณี จาดมี"],
+    [105, "69380363", "เพ็ญพิชา เพิ่มพูล"],
+    [106, "69380370", "แพรวา มากโพธิ์"],
+    [107, "69380387", "ภัชราพร จันทร์แย้มสงค์"],
+    [108, "69380394", "ภัททญาณี บุญรักษ์"],
+    [109, "69380400", "ภัทรภณ ดอนเดือนไพร"],
+    [110, "69380417", "ภัทรภณ ชาญเชี่ยว"],
+    [111, "69380424", "ภีรนันท์ เขียวเรือง"],
+    [112, "69380431", "โภควินท์ ลำตาล"],
+    [113, "69380448", "เมธาวี สุขเจียง"],
+    [114, "69380455", "ยุวณิดา ราษี"],
+    [115, "69380462", "รัฐพิณ เจริญสุขทวีพูน"],
+    [116, "69380479", "รัตติมา สกุลวา"],
+    [117, "69380486", "วรัชยา พิมพู"],
+    [118, "69380493", "วราภรณ์ แก้วก่า"],
+    [119, "69380509", "วัชระ อินทสาร"],
+    [120, "69380516", "วันนิสา ศรีดา"],
+    [121, "69380523", "ศิรดา กุลคง"],
+    [122, "69380530", "ศิวัฒน์ พนมเจริญกิจ"],
+    [123, "69380547", "สิริภาส ถิ่นซื่อตรง"],
+    [124, "69380554", "สิริรัตน์ อุปสาร"],
+    [125, "69380561", "สุกฤษฎ์ หงษ์ทอง"],
+    [126, "69380578", "สุวิตรา สังขดิษฐ์"],
+    [127, "69380585", "อนาวินทร์ สีหาบุตร"],
+    [128, "69380592", "อรจิรา นันตา"],
+    [129, "69380608", "อริสา กลึงแบน"],
+    [130, "69380615", "อาทิตยา อู่ทอง"],
+    [131, "69380622", "อาริตา หอมหวาน"],
+    [132, "69380639", "กมลชนก สุทธิจักร์"],
+    [133, "69380646", "กมลพัชร แสงสว่าง"],
+    [134, "69380653", "กวิสรา ยาวิชัย"],
+    [135, "69380660", "กัญญาพัชร ฟักประไพ"],
+    [136, "69380677", "กุลปริยา กระสาย"],
+    [137, "69380684", "จิราพร ปั้นจอม"],
+    [138, "69380691", "ชโลบล ธะนะใจ"],
+    [139, "69380707", "ชุติกาญจน์ พาแก้ว"],
+    [140, "69380714", "ญาณิศา สดสอาด"],
+    [141, "69380721", "ตันติกร กรสีใส"],
+    [142, "69380738", "ธนกฤต นามโคตร"],
+    [143, "69380745", "ธนภรณ์ อาจธัญกรณ์"],
+    [144, "69380752", "ปรัตถกร ไชยะ"],
+    [145, "69380769", "พิมพ์ชนก ชื่นวงค์"],
+    [146, "69380776", "แพรวา อัศวอิทธิฤทธิ์"],
+    [147, "69380783", "ภูมินันท์ อินโองการ"],
+    [148, "69380790", "รุ่งนภา ทองยศ"],
+    [149, "69380806", "ศวีระ คุยศรี"],
+    [150, "69380813", "สุนิสา เส้นเศษ"],
+    [151, "69380820", "สุภชา วงละคร"],
+    [152, "69380837", "กนกกร เหล่าอินทร์"],
+    [153, "69380844", "กมลนัทธ์ ปลื้มมะลัง"],
+    [154, "69380851", "ชัยพงษ์ รอบุญ"],
+    [155, "69380868", "ญาณวดี วงค์สวัสดิ์"],
+    [156, "69380875", "ธนภรณ์ ม้วนนอก"],
+    [157, "69380882", "นภัสสรณ์ เครือเม่น"],
+    [158, "69380899", "ปารีณา ขันตรี"],
+    [159, "69380905", "พชรอร วางมาลี"],
+    [161, "69380929", "พรนภัส แพเพชร"],
+    [162, "69380936", "เพ็ญนภา ผาสุกสถิตพร"],
+    [163, "69380943", "ภัควลัญชญ์ เปาป่า"],
+    [164, "69380950", "ภัทรธิดา แก้วแพง"],
+    [165, "69380967", "ภาณุพงศ์ พันสถิตย์"],
+    [166, "69380974", "ภิญญาพัชญ์ อ่อนกล้า"],
+    [167, "69380998", "มาลิสา ศรีจันโท"],
+    [168, "69381001", "เมย่า บุตรบุญชู"],
+    [169, "69381025", "วรพิชชา จันทรังษ์"],
+    [170, "69381049", "สิรวิชญ์ วรินทร์"],
+    [171, "69381056", "อติกานต์ ฐีตะพงษ์"],
+    [172, "69381070", "ไอลดา เดือนเพ็ญ"],
+    [173, "69381087", "กัลยรัตน์ ปกปิงเมือง"],
+    [174, "69381094", "กุลนัดดา แก้วม่วง"],
+    [175, "69381117", "ชยพล ทองจำปา"],
+    [176, "69381124", "ชลิตา อุตทวงษ์"],
+    [177, "69381148", "โชติมณีรัตน์ จันทร์สงเคราะห์"],
+    [178, "69381162", "ฐิติกา สุวรรณรัมย์"],
+    [179, "69381179", "ฐิติชญา สุวรรณพิงคา"],
+    [180, "69381193", "ณัฐณิชา คงคาวารี"],
+    [181, "69381209", "ณัฐวัฒน์ จิตมาตย์"],
+    [182, "69381261", "นภัสสรา ดอนลาว"],
+    [183, "69381278", "นุชนาฎ บรรดาสุข"],
+    [184, "69381285", "บุษกร ป้อมลอย"],
+    [185, "69381322", "ปิยมน เกตุประยูร"],
+    [186, "69381360", "พัทชธิดา ศรีมูล"],
+    [187, "69381377", "ภัททิยา พจน์จิรานุกูล"],
+    [188, "69381407", "ยุพเรศ มีเลข"],
+    [189, "69381421", "ศศิธร อำไพ"],
+    [190, "69381438", "ศศิวิมล สายสอด"],
+    [191, "69381445", "ศักรินทร์ ลังกาวงค์"]
+  ];
+
+  const COLS = 11, ROWS = 17;
+
+  // นั่งเรียงตามลำดับ (เลข 1 ทั้งสามคนก่อน แล้วเลข 2 ทั้งสามคน): หลัก 1 แถว 1→17 แล้วต่อหลัก 2 …
+  const students = [];
+  const bySeat = {};
+  roster.forEach(([no, id, name], k) => {
+    const col = Math.floor(k / ROWS) + 1, row = k % ROWS + 1;
+    const st = { no, id, name, col, row, key: norm(name + id) };
+    students.push(st);
+    bySeat[col + '-' + row] = st;
+  });
+
+  function norm(s) { return s.toLowerCase().replace(/\s+/g, ''); }
+  const $ = id => document.getElementById(id);
+  $('total').textContent = students.length;
+
+  // ---------- render grid ----------
+  const grid = $('grid');
+  const cls = c => (c % 2 ? 'a' : 'b');
+  function cell(className, text, attrs = {}) {
+    const d = document.createElement('div');
+    d.className = className;
+    if (text !== undefined) d.textContent = text;
+    for (const [k, v] of Object.entries(attrs)) d.setAttribute(k, v);
+    grid.appendChild(d);
+    return d;
+  }
+  // หัวหลัก (ซ้าย = หลัก 11 → ขวา = หลัก 1)
+  cell('corner', 'แถว');
+  for (let c = COLS; c >= 1; c--) cell('ch ' + cls(c), c, { 'data-col': c, title: 'หลัก ' + c });
+  cell('corner', 'แถว');
+
+  for (let r = ROWS; r >= 1; r--) {
+    cell('rl', r, { 'data-row': r });
+    for (let c = COLS; c >= 1; c--) {
+      const st = bySeat[c + '-' + r];
+      if (st) {
+        const d = cell('seat ' + cls(c), st.no, {
+          id: 'seat-' + st.id, 'data-r': r, 'data-c': c, role: 'button', tabindex: '0',
+          'aria-label': `ที่นั่ง ${st.no} ${st.name}`
+        });
+        d.addEventListener('click', () => select(st, false));
+        d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(st, false); } });
+      } else {
+        cell('seat none', '', { 'aria-hidden': 'true' });
+      }
+    }
+    cell('rl', r, { 'data-row': r });
+  }
+
+  // ให้หัวหลักติดอยู่ใต้แถบค้นหาเสมอ
+  const headerEl = document.querySelector('header');
+  const setHH = () => document.documentElement.style.setProperty('--hh', headerEl.offsetHeight + 'px');
+  new ResizeObserver(setHH).observe(headerEl);
+  setHH();
+
+  // ---------- select / highlight ----------
+  function clearHighlight() {
+    grid.classList.remove('dim');
+    grid.querySelectorAll('.hit, .row-on, .col-on').forEach(el => el.classList.remove('hit', 'row-on', 'col-on'));
+  }
+  function select(st, scroll = true) {
+    clearHighlight();
+    grid.classList.add('dim');
+    grid.querySelectorAll(`[data-row="${st.row}"], [data-col="${st.col}"]`).forEach(el => el.classList.add('hit'));
+    grid.querySelectorAll(`[data-r="${st.row}"]`).forEach(el => el.classList.add('row-on'));
+    grid.querySelectorAll(`[data-c="${st.col}"]`).forEach(el => el.classList.add('col-on'));
+    const seat = $('seat-' + st.id);
+    seat.classList.add('hit');
+    showCard(st);
+    if (scroll) {
+      $('q').blur();
+      requestAnimationFrame(() => seat.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    }
+    history.replaceState(null, '', '#' + st.id);
+  }
+
+  function showCard(st) {
+    const res = $('results');
+    res.innerHTML = '';
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<div class="big"></div><div class="who"></div><div class="meta"></div>
+      <div class="chips"><span class="chip c1"></span><span class="chip c2"></span><span class="chip alt c3"></span></div>`;
+    card.querySelector('.big').textContent = st.no;
+    card.querySelector('.who').textContent = st.name;
+    card.querySelector('.meta').textContent = 'รหัสนิสิต ' + st.id;
+    card.querySelector('.c1').textContent = 'หลัก ' + st.col;
+    card.querySelector('.c2').textContent = 'แถว ' + st.row;
+    card.querySelector('.c3').textContent = st.col >= 10 ? 'ฝั่งประตู' : st.col <= 2 ? 'ฝั่งขวาสุด' : 'กลางห้อง';
+    res.appendChild(card);
+  }
+
+  // ---------- search ----------
+  const q = $('q'), clearBtn = $('clear');
+  function search() {
+    const raw = q.value.trim();
+    clearBtn.classList.toggle('show', raw.length > 0);
+    const res = $('results');
+    if (!raw) { res.innerHTML = ''; clearHighlight(); history.replaceState(null, '', location.pathname); return; }
+
+    const term = norm(raw);
+    // เลขล้วน 1–3 หลัก = ค้นจากเลขที่นั่ง
+    let hits = /^\d{1,3}$/.test(term)
+      ? students.filter(s => String(s.no) === term)
+      : [];
+    if (!hits.length) hits = students.filter(s => s.key.includes(term));
+
+    if (hits.length === 1) { select(hits[0]); return; }
+    clearHighlight();
+    res.innerHTML = '';
+    if (!hits.length) {
+      const m = document.createElement('div');
+      m.className = 'empty-msg';
+      m.textContent = 'ไม่พบ “' + raw + '” — ลองพิมพ์เฉพาะชื่อหรือรหัสนิสิต';
+      res.appendChild(m);
+      return;
+    }
+    const list = document.createElement('div');
+    list.className = 'list';
+    hits.slice(0, 30).forEach(st => {
+      const b = document.createElement('button');
+      b.className = 'item';
+      b.innerHTML = '<span class="no"></span><span class="nm"><div></div><div></div></span><span class="pos"></span>';
+      b.querySelector('.no').textContent = st.no;
+      b.querySelector('.nm div:first-child').textContent = st.name;
+      b.querySelector('.nm div:last-child').textContent = st.id;
+      b.querySelector('.pos').textContent = `ห.${st.col} ถ.${st.row}`;
+      b.addEventListener('click', () => select(st));
+      list.appendChild(b);
+    });
+    res.appendChild(list);
+  }
+  q.addEventListener('input', search);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const first = $('results').querySelector('.item');
+      if (first) first.click(); else q.blur();
+    }
+  });
+  clearBtn.addEventListener('click', () => { q.value = ''; search(); q.focus(); });
+
+  // ลิงก์ตรง เช่น index.html#69162754
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h) { q.value = h; search(); }
+</script>
+</body>
+</html>
