@@ -146,6 +146,10 @@ table.cart td{background:color-mix(in srgb,var(--c) 14%,white);border:2px solid 
 .on .ball.in{animation:feed .9s both}
 .on .machine .box{animation:chug .7s .8s both}
 .on .ball.out{animation:spit .7s 1.45s both}
+.machine.m2{gap:6px}
+.on .m2 .ball.mid{animation:spit .7s 1.45s both}
+.on .m2 .box.b2{animation:chug .7s 2.2s both}
+.on .m2 .ball.out{animation:spit .7s 2.9s both}
 .slots{display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.05em}
 .slot{border:2px solid var(--c);border-radius:12px;padding:2px 10px;text-align:center;background:#fff;line-height:1.2}
 .slot small{display:block;font-size:13px;color:var(--mute)}
@@ -357,7 +361,7 @@ body.laser,body.laser .panel{cursor:none}
 
 <!-- 6 inverse relation -->
 <section class="panel" id="p6" style="--c:#0091c2" data-short="อินเวอร์ส">
-  <div class="ph"><div class="n">6</div><h2>อินเวอร์สของความสัมพันธ์ <em>(inverse relation)</em></h2></div>
+  <div class="ph"><div class="n">6</div><h2>อินเวอร์สของความสัมพันธ์ <em>(inverse)</em></h2></div>
   <div class="pb">
     <div class="def">
       <div class="fm">\(r^{-1}=\{(y,x)\mid (x,y)\in r\}\) &nbsp;สลับตัวหน้ากับตัวหลัง</div>
@@ -376,6 +380,10 @@ body.laser,body.laser .panel{cursor:none}
           <div>\(r^{-1}:\ y=\dfrac{x}{2}\)</div>
         </div>
       </div>
+    </div>
+    <div class="def f rise" data-f="3">
+      <div><b>ฟังก์ชันผกผัน (inverse function):</b> \(f^{-1}\) เป็นฟังก์ชัน \(\iff f\) เป็นฟังก์ชัน 1-1 (ข้อ 9)</div>
+      <div class="note">หา \(f^{-1}\): เขียน \(y=f(x)\) → สลับ \(x\leftrightarrow y\) → แก้หา \(y\) &nbsp; เช่น \(f(x)=2x+3\Rightarrow f^{-1}(x)=\dfrac{x-3}{2}\)</div>
     </div>
   </div>
 </section>
@@ -486,34 +494,37 @@ body.laser,body.laser .panel{cursor:none}
   </div>
 </section>
 
-<!-- 12 inverse function -->
-<section class="panel" id="p12" style="--c:#0e7490" data-short="ฟังก์ชันผกผัน">
-  <div class="ph"><div class="n">12</div><h2>ฟังก์ชันผกผัน <em>(inverse function)</em></h2></div>
+<!-- 12 composite function -->
+<section class="panel" id="p12" style="--c:#0e7490" data-short="ฟังก์ชันประกอบ">
+  <div class="ph"><div class="n">12</div><h2>ฟังก์ชันประกอบ <em>(composite function)</em></h2></div>
   <div class="pb">
     <div class="def">
-      <div class="fm">\(f^{-1}\) เป็นฟังก์ชัน \(\iff f\) เป็นฟังก์ชัน 1-1</div>
-      <div class="fm" style="font-size:.98em">\(f(f^{-1}(x))=x,\quad f^{-1}(f(x))=x,\quad D_{f^{-1}}=R_f\)</div>
+      <div class="fm">\((g\circ f)(x)=g\big(f(x)\big)\) &nbsp;ทำ \(f\) ก่อน แล้วจึงทำ \(g\)</div>
+      <div class="note" style="text-align:center">หา \(g\circ f\) ได้เมื่อ \(R_f\cap D_g\ne\varnothing\) · \(D_{g\circ f}=\{x\in D_f\mid f(x)\in D_g\}\)</div>
+    </div>
+    <div class="t" data-f="1">
+      <div class="machine m2"><div class="ball in">\(2\)</div><div class="arrow">➜</div><div class="box">\(f(x)=x+1\)</div><div class="arrow">➜</div><div class="ball mid">\(3\)</div><div class="arrow">➜</div><div class="box b2">\(g(x)=x^2\)</div><div class="arrow">➜</div><div class="ball out">\(9\)</div></div>
     </div>
     <div class="cols c64">
-      <div class="alg" data-zoom="1-3">
-        <div class="row"><span class="tag">โจทย์</span>\(f(x)=\dfrac{2x+1}{x-3}\)</div>
-        <div class="row f rise" data-f="1"><span class="tag">① เขียน</span>\(y=\dfrac{2x+1}{x-3}\)</div>
-        <div class="row f rise" data-f="2"><span class="tag">② สลับ</span>\(x=\dfrac{2y+1}{y-3}\)</div>
-        <div class="f rise" data-f="3">
-          <div class="row"><span class="tag">③ แก้หา \(y\)</span>\(xy-3x=2y+1\)</div>
-          <div class="row" style="padding-left:96px">\(y(x-2)=3x+1\)</div>
-          <div class="row" style="padding-left:40px;font-size:1.08em">\(\boxed{f^{-1}(x)=\dfrac{3x+1}{x-2}}\)</div>
-        </div>
+      <div class="f" data-f="2"><svg class="gr" id="e12"></svg></div>
+      <div class="ex">
+        <h4>\(f(x)=x+1,\ g(x)=x^2\)</h4>
+        <div class="f rise" data-f="1" style="--d:3.2s">\((g\circ f)(2)=g(3)=9\)</div>
+        <div class="f rise" data-f="3">\((g\circ f)(x)=(x+1)^2\)</div>
+        <div class="f rise" data-f="3" style="--d:.4s">\((f\circ g)(x)=x^2+1\)</div>
+        <div class="f rise" data-f="3" style="--d:.8s"><b class="no">ระวัง</b> \(g\circ f\ne f\circ g\)</div>
       </div>
-      <div class="f" data-f="4"><svg class="gr" id="g12"></svg><div class="cap">\(x^2\) ไม่ 1-1 บน \(\mathbb R\) จำกัด \(x\ge 0\) จึงได้ \(f^{-1}(x)=\sqrt{x}\)</div></div>
     </div>
-    <div class="note f rise" data-f="3">ตรวจ: \(D_f=\mathbb R-\{3\}=R_{f^{-1}}\) และ \(R_f=\mathbb R-\{2\}=D_{f^{-1}}\)</div>
+    <div class="ex f rise" data-f="4">
+      <div>โดเมน: \(f(x)=x-3,\ g(x)=\sqrt{x}\Rightarrow (g\circ f)(x)=\sqrt{x-3},\ D_{g\circ f}=[3,\infty)\)</div>
+      <div class="note">เชื่อมกับข้อ 6: \((f\circ f^{-1})(x)=x\) และ \((f^{-1}\circ f)(x)=x\)</div>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div>คู่อันดับ → ผลคูณคาร์ทีเซียน → ความสัมพันธ์ → โดเมน/เรนจ์/อินเวอร์ส → ฟังก์ชัน → 1-1 / ทั่วถึง → ฟังก์ชันผกผัน</div>
-  <div class="nx">เรื่องถัดไป: ฟังก์ชันประกอบ (composite function) \((g\circ f)(x)=g(f(x))\)</div>
+  <div>คู่อันดับ → ผลคูณคาร์ทีเซียน → ความสัมพันธ์ → โดเมน/เรนจ์/อินเวอร์ส → ฟังก์ชัน → 1-1 / ทั่วถึง → ฟังก์ชันประกอบ</div>
+  <div class="nx">เรื่องถัดไป: ฟังก์ชันเอกซ์โพเนนเชียลและฟังก์ชันลอการิทึม (exponential &amp; logarithmic functions)</div>
 </footer>
 </div>
 
@@ -694,13 +705,23 @@ function build(){
    mk('e11b',['1','2'],['a','b','c'],[['1','a'],['2','b']],['c']);
    mk('e11c',['1','2','3'],['a','b'],[['1','a'],['2','b'],['3','b']]);
    mk('e11d',['1','2','3'],['a','b','c'],[['1','a'],['2','b'],['3','b']],['c']);}
-  // P12
-  {const G=graph($('g12'),{w:250,h:240,xmin:-.5,xmax:4.5,ymin:-.5,ymax:4.5});
-   G.seg(-.5,-.5,4.5,4.5,{stroke:'#888','stroke-dasharray':'6 4','stroke-width':2});
-   G.curve(x=>x*x,0,2.2,{stroke:'#0e7490',class:'draw'});
-   G.curve(x=>Math.sqrt(x),0,4.5,{stroke:'#f3722c',class:'draw',style:'--d:.9s'});
-   tx(G.svg,G.X(1.25),G.Y(3.6),'y = x²',{class:'mi','font-size':15,style:'fill:#0e7490'});
-   tx(G.svg,G.X(3.7),G.Y(1.45),'y = √x',{class:'mi','font-size':15,style:'fill:#f3722c'});}
+  // P12 composite: A -f-> B -g-> C, then g∘f directly
+  {const s=$('e12');s.setAttribute('viewBox','0 -4 340 220');
+   const cx=[48,170,292],cy=128,rx=33,ry=60,sets=[['1','2','3'],['2','3','4'],['4','9','16']],fill=['#e0f4f7','#fff1e0','#f1e8ff'];
+   const yy=i=>cy+(i-1)*32;
+   const arw=(x1,y1,x2,y2,mx,my,c,d,dash)=>{const g=el('g',{class:'arr',style:`--d:${d}s`},s);
+     el('path',{d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`,class:'ln',stroke:c,pathLength:1,...(dash?{'stroke-width':3}:{})},g);
+     const an=Math.atan2(y2-my,x2-mx),L=10,W=5;
+     el('polygon',{points:`${x2},${y2} ${x2-L*Math.cos(an)+W*Math.sin(an)},${y2-L*Math.sin(an)-W*Math.cos(an)} ${x2-L*Math.cos(an)-W*Math.sin(an)},${y2-L*Math.sin(an)+W*Math.cos(an)}`,class:'hd',fill:c},g);};
+   cx.forEach((x,k)=>{el('ellipse',{cx:x,cy,rx,ry,fill:fill[k],stroke:'#0e7490','stroke-opacity':.5,class:'eggE'},s);
+     tx(s,x,cy+ry+20,['A','B','C'][k],{class:'mi','font-size':17,'font-weight':'bold'});});
+   [0,1,2].forEach(i=>{arw(cx[0]+14,yy(i),cx[1]-15,yy(i),(cx[0]+cx[1])/2,yy(i)-8,'#0e7490',i*.25);
+     arw(cx[1]+16,yy(i),cx[2]-17,yy(i),(cx[1]+cx[2])/2,yy(i)-8,'#f3722c',.9+i*.25);});
+   tx(s,(cx[0]+cx[1])/2,cy+ry+20,'f',{class:'mi','font-size':18,style:'fill:#0e7490;font-weight:bold'});
+   tx(s,(cx[1]+cx[2])/2,cy+ry+20,'g',{class:'mi','font-size':18,style:'fill:#f3722c;font-weight:bold'});
+   arw(cx[0]+4,yy(0)-12,cx[2]-6,yy(0)-12,cx[1],-28,'#7b2cbf',1.9,true);
+   tx(s,cx[1],21,'g ∘ f',{class:'mi','font-size':17,style:'fill:#7b2cbf;font-weight:bold'});
+   cx.forEach((x,k)=>sets[k].forEach((v,i)=>tx(s,x,yy(i)+6,v,{class:'m','font-size':18})));}
 }
 
 /* ================= camera & steps ================= */
