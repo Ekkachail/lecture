@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ฟังก์ชัน">
+<link rel="apple-touch-icon" href="logo-mark.png">
+<title>ความสัมพันธ์และฟังก์ชัน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{--ink:#1f2340;--mute:#5b6080;--paper:#fffdf8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1d33;font-family:Kanit,sans-serif;color:var(--ink);
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#canvas{position:absolute;left:0;top:0;width:2800px;height:1980px;transform-origin:0 0;padding:30px;
+  display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:200px repeat(3,1fr) 46px;gap:22px;
+  background:
+   radial-gradient(circle at 8% 18%,#ffd6e5 0,transparent 22%),
+   radial-gradient(circle at 92% 12%,#d7ecff 0,transparent 24%),
+   radial-gradient(circle at 50% 60%,#fff0cf 0,transparent 30%),
+   radial-gradient(circle at 12% 88%,#d9f7e8 0,transparent 25%),
+   radial-gradient(circle at 88% 90%,#eadcff 0,transparent 25%),
+   #fbf7ef;
+  font-size:16.5px;line-height:1.45;border-radius:6px}
+.katex{font-size:1.08em}
+.katex .text{font-family:KaTeX_Main,'Times New Roman',Kanit,serif}
+
+/* ---------- header ---------- */
+header{grid-column:1/-1;display:flex;align-items:center;gap:30px;padding:14px 30px 14px 22px;border-radius:26px;position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(circle at 12% 50%,#2c2f7a 0,transparent 38%),linear-gradient(120deg,#0a0e27 0%,#141a45 45%,#24164a 100%);
+  box-shadow:0 14px 34px rgba(10,14,39,.35),inset 0 0 0 1px rgba(255,255,255,.06)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+  background:linear-gradient(90deg,#e63973,#f3722c,#e0a100,#4c9a0e,#16a085,#0091c2,#3a56d4,#7b2cbf,#b5179e,#d62828)}
+header .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .logo{width:164px;height:164px;flex:none;z-index:1;position:relative;display:grid;place-items:center}
+header .logo::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,60,.45),transparent 68%)}
+header .logo img{width:164px;height:164px;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.ttl{z-index:1;flex:none;position:relative}
+.ttl .kick{font-size:19px;letter-spacing:.18em;color:#ffcf5a;font-weight:500;text-transform:uppercase}
+.ttl h1{margin:0;font-size:66px;line-height:1.08;font-weight:700;
+  background:linear-gradient(90deg,#fff 0%,#ffe08a 55%,#ffb347 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl h1 small{display:block;font-size:27px;font-weight:300;color:#c9cdf5;-webkit-text-fill-color:#c9cdf5}
+.ttl .who{font-size:22px;margin-top:6px;font-weight:500;color:#fff;display:flex;gap:12px;align-items:center}
+.ttl .who span{font-weight:300;color:#aab0e6}
+.ttl .who i{width:7px;height:7px;border-radius:50%;background:#ffcf5a;display:inline-block}
+.ribbon{z-index:1;margin-left:auto;display:grid;grid-template-columns:repeat(6,auto);gap:10px 9px;align-items:center;position:relative}
+.chip{background:rgba(255,255,255,.07);color:#eef0ff;border:1.5px solid color-mix(in srgb,var(--c) 75%,white);border-radius:999px;padding:5px 15px 5px 6px;font-weight:500;font-size:17px;
+  display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(2px)}
+.chip b{background:var(--c);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px;box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
+.chip:hover{background:rgba(255,255,255,.16)}
+.chip.here{background:var(--c);border-color:#fff;transform:scale(1.08)}
+.chip.here b{background:#fff;color:var(--c)}
+body.final .chip{animation:chipGo .7s calc(var(--i)*.18s) both}
+@keyframes chipGo{0%{transform:scale(1)}40%{transform:scale(1.25);background:var(--c);box-shadow:0 0 18px var(--c)}100%{transform:scale(1)}}
+
+/* ---------- panels ---------- */
+.panel{background:var(--paper);border-radius:22px;padding:12px 18px 12px;position:relative;overflow:hidden;
+  box-shadow:0 8px 24px rgba(40,30,90,.10);border:3px solid color-mix(in srgb,var(--c) 30%,white);display:flex;flex-direction:column;cursor:zoom-in}
+.panel.cur{cursor:default}
+.panel::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,white)}
+.ph{display:flex;align-items:center;gap:12px;position:relative;margin-bottom:4px}
+.ph .n{background:var(--c);color:#fff;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:700;flex:none;
+  box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,black)}
+.ph h2{margin:0;font-size:27px;font-weight:600;color:color-mix(in srgb,var(--c) 80%,black);line-height:1.1}
+.ph h2 em{font-style:normal;font-weight:400;font-size:18px;color:var(--mute)}
+.pb{position:relative;flex:1;display:flex;flex-direction:column;gap:7px;min-height:0}
+.def{background:color-mix(in srgb,var(--c) 11%,white);border-left:6px solid var(--c);border-radius:10px;padding:6px 12px}
+.def .fm{margin:2px 0}
+.fm{text-align:center;font-size:1.06em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.cols.c64{grid-template-columns:1.25fr 1fr}
+.cols.c46{grid-template-columns:1fr 1.25fr}
+.note{font-size:15px;color:var(--mute)}
+.ex{background:#fff;border:2px dashed color-mix(in srgb,var(--c) 45%,white);border-radius:12px;padding:5px 10px}
+.ex h4{margin:0 0 2px;font-size:15px;color:var(--c);font-weight:600}
+.tag{display:inline-block;background:var(--c);color:#fff;border-radius:8px;padding:0 8px;font-size:14px;font-weight:500}
+.ok{color:#1f9d55;font-weight:600}.no{color:#d62828;font-weight:600}
+svg.gr{width:100%;height:auto;display:block;overflow:visible}
+.cap{font-size:14px;text-align:center;color:var(--mute);margin-top:-2px}
+ul.k{margin:2px 0;padding-left:20px}ul.k li{margin:1px 0}
+
+/* SVG styles */
+.grid{stroke:#e7e3f1;stroke-width:1}
+.axis{stroke:#6c6f8a;stroke-width:1.6}
+.tick{font:12px 'Times New Roman',Kanit,serif;fill:#7a7d96}
+.m{font-family:'Times New Roman',Kanit,serif;fill:var(--ink)}
+.mi{font-family:'Times New Roman',Kanit,serif;font-style:italic;fill:var(--ink)}
+.eggE{stroke-width:2.5}
+.dot{stroke:#fff;stroke-width:1.5}
+.arr .ln{fill:none;stroke-width:2.4;stroke-linecap:round}
+.arr.bad .ln{stroke:#d62828!important;stroke-width:3}
+.arr.bad .hd{fill:#d62828!important}
+.lonely{fill:none;stroke:#d62828;stroke-width:2.6;stroke-dasharray:5 3}
+.cur .lonely{animation:pulse 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.5}}
+
+/* ---------- fragments & animation ---------- */
+.f{transition:opacity .45s}
+.panel.cur .f:not(.on){opacity:0;pointer-events:none}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.on .draw,.draw.on{stroke-dasharray:1 1;animation:draw 1s var(--d,0s) ease-out both}
+.on .arr .ln{stroke-dasharray:1 1;animation:draw .6s var(--d,0s) ease-out both}
+.on .arr .hd{animation:fade .2s calc(var(--d,0s) + .5s) both}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{0%{transform:scale(0);opacity:0}65%{transform:scale(1.45);opacity:1}100%{transform:scale(1)}}
+.on .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s var(--d,0s) both}
+@keyframes flyIn{from{transform:translate(var(--tx),var(--ty));opacity:.25}to{transform:none;opacity:1}}
+.on .fly{animation:flyIn 1.1s var(--d,0s) cubic-bezier(.5,0,.3,1.2) both}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes growy{from{transform:scaleY(0)}}
+.on .growx{transform-box:fill-box;transform-origin:left center;animation:growx 1s var(--d,0s) ease-out both}
+.on .growy{transform-box:fill-box;transform-origin:center bottom;animation:growy 1s var(--d,0s) ease-out both}
+@keyframes glow{0%,100%{transform:scale(1)}35%{transform:scale(1.28);box-shadow:0 0 0 6px color-mix(in srgb,var(--k) 35%,transparent)}}
+.on .pc{animation:glow .9s var(--d,0s) both}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+.on .rise,.rise.on{animation:rise .6s var(--d,0s) both}
+
+/* pair chips */
+.pairs{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:1.05em}
+.pc{display:inline-block;border-radius:10px;padding:1px 9px;background:color-mix(in srgb,var(--k) 16%,white);border:2px solid var(--k);color:var(--k)}
+.pc .katex{color:color-mix(in srgb,var(--k) 75%,black)}
+
+/* cartesian table */
+table.cart{border-collapse:separate;border-spacing:4px 3px;margin:0 auto;font-size:1em}
+table.cart th{color:var(--c);font-weight:600;padding:0 6px}
+table.cart td{background:color-mix(in srgb,var(--c) 14%,white);border:2px solid color-mix(in srgb,var(--c) 50%,white);border-radius:9px;padding:1px 10px;text-align:center}
+.on table.cart td,table.cart.on td{animation:pop .55s var(--d,0s) both}
+
+/* function machine */
+.machine{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0}
+.machine .box{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#ff8fd1));color:#fff;border-radius:14px;padding:6px 14px;
+  box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,black)}
+.machine .box .katex{color:#fff}
+.ball{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.2em;background:#fff;border:3px solid var(--c)}
+.machine .arrow{font-size:24px;color:var(--c)}
+@keyframes feed{0%{transform:translateX(-70px);opacity:0}60%{transform:none;opacity:1}}
+@keyframes chug{0%,100%{transform:none}30%{transform:scale(1.12) rotate(-2deg)}60%{transform:scale(1.06) rotate(2deg)}}
+@keyframes spit{0%{transform:translateX(-60px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.on .ball.in{animation:feed .9s both}
+.on .machine .box{animation:chug .7s .8s both}
+.on .ball.out{animation:spit .7s 1.45s both}
+.slots{display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.05em}
+.slot{border:2px solid var(--c);border-radius:12px;padding:2px 10px;text-align:center;background:#fff;line-height:1.2}
+.slot small{display:block;font-size:13px;color:var(--mute)}
+.slot b{font-size:26px;color:var(--c)}
+
+/* four-case grid */
+.four{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:6px;align-items:center}
+.four .hd{font-weight:600;text-align:center;font-size:15px;color:var(--ink)}
+.four .rh{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:15px;text-align:center}
+.four .cell{background:#fff;border-radius:12px;border:2px solid #eee;padding:0 4px;text-align:center}
+.four .cell.gold{border-color:#f5b700;background:linear-gradient(#fffaf0,#fff3cc);box-shadow:0 0 0 3px rgba(245,183,0,.25)}
+.four .cell .lb{font-size:13.5px;margin-top:-4px}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:4px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+.alg{background:#fff;border:2px solid color-mix(in srgb,var(--c) 40%,white);border-radius:12px;padding:4px 12px}
+.alg .row{display:flex;align-items:center;gap:10px;margin:3px 0}
+.alg .row .tag{flex:none}
+
+footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:19px;color:var(--mute)}
+footer .nx{background:#1f2340;color:#fff;border-radius:999px;padding:5px 18px}
+footer .nx .katex{color:#ffd43b}
+
+/* HUD */
+#tools{transition:opacity .5s;position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px;z-index:9}
+#tools button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(20,24,56,.55);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.45;transition:opacity .2s,background .2s;padding:0}
+#tools button:hover,#tools button.act{opacity:1}
+#tools.idle{opacity:0;pointer-events:none}
+#tools.idle button.act{opacity:1}
+body:has(#bLaser.act) #tools.idle{opacity:.6}
+#tools button svg{width:24px;height:24px}
+#tools #bLaser.act{background:#e5243b;box-shadow:0 0 16px rgba(229,36,59,.8)}
+#laser{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+body.laser,body.laser .panel{cursor:none}
+
+@page{size:A3 landscape;margin:0}
+@media print{
+  html,body{width:420mm;height:297mm;overflow:hidden;background:#fbf7ef}
+  #tools,#laser{display:none}
+  #canvas{transform:scale(.5669)!important;border-radius:0}
+  .f{opacity:1!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6c6f8a"/></marker>
+</defs></svg>
+
+<div id="canvas">
+
+<header>
+  <svg class="deco" viewBox="0 0 2740 200" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="hgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/></pattern></defs>
+    <rect width="2740" height="200" fill="url(#hgrid)"/>
+    <path d="M1150 200 Q1450 -120 1750 200" fill="none" stroke="rgba(255,207,90,.16)" stroke-width="3"/>
+    <path d="M1000 120 C1150 20 1300 20 1450 120 S1750 220 1900 120 S2200 20 2350 120 S2650 220 2740 140" fill="none" stroke="rgba(120,160,255,.14)" stroke-width="3"/>
+    <line x1="1100" y1="190" x2="1900" y2="-10" stroke="rgba(255,255,255,.08)" stroke-width="2" stroke-dasharray="8 8"/>
+  </svg>
+  <div class="logo"><img src="logo-mark.png" alt="ตราภาควิชาคณิตศาสตร์"></div>
+  <div class="ttl">
+    <div class="kick">Mathematics · ม.ปลาย</div>
+    <h1>ความสัมพันธ์และฟังก์ชัน<small>Relations and Functions · ใบสรุปสูตรและแนวคิด</small></h1>
+    <div class="who">รศ.ดร.เอกชัย หลายศิริกุล <i></i><span>บรรยาย ณ โรงเรียนพิษณุโลกพิทยาคม</span></div>
+  </div>
+  <div class="ribbon" id="ribbon"></div>
+</header>
+
+<!-- 1 ordered pair -->
+<section class="panel" id="p1" style="--c:#e63973" data-short="คู่อันดับ">
+  <div class="ph"><div class="n">1</div><h2>คู่อันดับ <em>(ordered pair)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\((a,b)=(c,d)\iff a=c\ \text{และ}\ b=d\)</div>
+      <div class="note" style="text-align:center">\(a\) = สมาชิกตัวหน้า (first component) · \(b\) = สมาชิกตัวหลัง (second component)</div>
+    </div>
+    <div class="cols c46">
+      <div>
+        <svg class="gr" id="g1"></svg>
+        <div class="cap f" data-f="1"><b>ลำดับสำคัญ:</b> \((2,5)\ne(5,2)\) อยู่คนละตำแหน่ง</div>
+      </div>
+      <div class="ex">
+        <h4>ตัวอย่าง</h4>
+        <div class="fm">\((\textcolor{#e63973}{x+1},\ \textcolor{#3a56d4}{3})=(\textcolor{#e63973}{5},\ \textcolor{#3a56d4}{y-2})\)</div>
+        <div class="f rise" data-f="2">
+          <div class="note">จับคู่ตัวหน้ากับตัวหน้า ตัวหลังกับตัวหลัง</div>
+          <div class="fm">\(\textcolor{#e63973}{x+1=5}\Rightarrow x=4\)</div>
+          <div class="fm">\(\textcolor{#3a56d4}{3=y-2}\Rightarrow y=5\)</div>
+        </div>
+        <div class="f rise" data-f="3" style="margin-top:6px">
+          <h4>ระวัง</h4>
+          <div class="note">\(\{1,2\}=\{2,1\}\) (เซต) แต่ \((1,2)\ne(2,1)\) (คู่อันดับ)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 cartesian product -->
+<section class="panel" id="p2" style="--c:#f3722c" data-short="ผลคูณคาร์ทีเซียน">
+  <div class="ph"><div class="n">2</div><h2>ผลคูณคาร์ทีเซียน <em>(Cartesian product)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(A\times B=\{(a,b)\mid a\in A,\ b\in B\}\)</div>
+      <div class="fm">\(n(A\times B)=n(A)\cdot n(B)\)</div>
+    </div>
+    <div class="note" style="text-align:center">ตัวอย่าง \(A=\{1,2,3\},\ B=\{4,5\}\)</div>
+    <div class="cols">
+      <div>
+        <table class="cart t" data-f="1">
+          <tr><th>\(\times\)</th><th>\(4\)</th><th>\(5\)</th></tr>
+          <tr><th>\(1\)</th><td style="--d:0s">\((1,4)\)</td><td style="--d:.3s">\((1,5)\)</td></tr>
+          <tr><th>\(2\)</th><td style="--d:.6s">\((2,4)\)</td><td style="--d:.9s">\((2,5)\)</td></tr>
+          <tr><th>\(3\)</th><td style="--d:1.2s">\((3,4)\)</td><td style="--d:1.5s">\((3,5)\)</td></tr>
+        </table>
+        <div class="fm f rise" data-f="2">\(n(A\times B)=3\cdot 2=6\)</div>
+      </div>
+      <div><svg class="gr" id="g2"></svg><div class="cap">กราฟของ \(A\times B\)</div></div>
+    </div>
+    <div class="ex f rise" data-f="3">
+      <h4>ข้อควรจำ</h4>
+      <div>\(A\times B\ne B\times A\) (เมื่อ \(A\ne B\) และไม่เป็นเซตว่าง) เช่น \((4,1)\in B\times A\) แต่ \((4,1)\notin A\times B\)</div>
+      <div>\(A\times\varnothing=\varnothing\times A=\varnothing\)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 relation -->
+<section class="panel" id="p3" style="--c:#d99a00" data-short="ความสัมพันธ์">
+  <div class="ph"><div class="n">3</div><h2>ความสัมพันธ์ <em>(relation)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(r\) เป็นความสัมพันธ์จาก \(A\) ไป \(B\iff r\subseteq A\times B\)</div>
+      <div class="note" style="text-align:center">ความสัมพันธ์ = สับเซต (subset) ของผลคูณคาร์ทีเซียน · \(r\subseteq A\times A\) เรียกว่าความสัมพันธ์ใน \(A\)</div>
+    </div>
+    <div class="cols c46">
+      <div><svg class="gr" id="g3"></svg><div class="cap">จุดเทา = \(A\times A\) ทั้งหมด \(16\) จุด</div></div>
+      <div class="ex">
+        <h4>ตัวอย่าง</h4>
+        <div>\(A=\{1,2,3,4\}\)</div>
+        <div class="fm">\(r=\{(x,y)\in A\times A\mid x\lt y\}\)</div>
+        <div class="f rise" data-f="2">
+          <div class="fm" style="font-size:.95em">\(r=\{(1,2),(1,3),(1,4),\)<br>\((2,3),(2,4),(3,4)\}\)</div>
+          <div class="note">จุดสีทองอยู่เหนือเส้น \(y=x\) ทั้งหมด</div>
+        </div>
+      </div>
+    </div>
+    <div class="def f rise" data-f="3">
+      <div class="fm">จำนวนความสัมพันธ์จาก \(A\) ไป \(B=2^{\,n(A)\cdot n(B)}\)</div>
+      <div class="note" style="text-align:center">เท่ากับจำนวนสับเซตของ \(A\times B\) · ความสัมพันธ์ใน \(A\) ข้างบนมีทั้งหมด \(2^{16}=65536\) แบบ</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 pairs to pictures -->
+<section class="panel" id="p4" style="--c:#4c9a0e" data-short="จากคู่อันดับสู่ภาพ">
+  <div class="ph"><div class="n">4</div><h2>จากคู่อันดับไปยังภาพ <em>(representations)</em></h2></div>
+  <div class="pb">
+    <div class="note" style="text-align:center"><span class="tag">แบบที่ 1</span> แจกแจงสมาชิก (roster) &nbsp; \(A=\{1,2,3\},\ B=\{2,4,6\}\)</div>
+    <div class="pairs t" data-f="1">
+      <span class="fm">\(r=\{\)</span>
+      <span class="pc" style="--k:#e63973;--d:0s">\((1,2)\)</span>
+      <span class="pc" style="--k:#f3722c;--d:1s">\((2,4)\)</span>
+      <span class="pc" style="--k:#3a56d4;--d:2s">\((3,2)\)</span>
+      <span class="pc" style="--k:#7b2cbf;--d:3s">\((3,6)\)</span>
+      <span class="fm">\(\}\)</span>
+    </div>
+    <div class="cols">
+      <div><div class="note" style="text-align:center"><span class="tag">แบบที่ 2</span> แผนภาพไข่ (arrow diagram)</div><svg class="gr" id="e4"></svg></div>
+      <div><div class="note" style="text-align:center"><span class="tag">แบบที่ 3</span> กราฟ (graph)</div><svg class="gr" id="g4"></svg></div>
+    </div>
+    <div class="ex f rise" data-f="2">
+      <div>คู่อันดับ 1 คู่ = ลูกศร 1 เส้น = จุด 1 จุด <b>สีเดียวกัน</b> ทั้งสามแบบคือความสัมพันธ์เดียวกัน</div>
+      <div class="note">สังเกต: \(3\) จับคู่กับ \(2\) และ \(6\) (ลูกศร 2 เส้นออกจาก \(3\)) → ดูต่อในข้อ 7</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 domain range -->
+<section class="panel" id="p5" style="--c:#16a085" data-short="โดเมนและเรนจ์">
+  <div class="ph"><div class="n">5</div><h2>โดเมนและเรนจ์ <em>(domain &amp; range)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(D_r=\{x\mid (x,y)\in r\}\) &nbsp;สมาชิกตัวหน้าทั้งหมด</div>
+      <div class="fm">\(R_r=\{y\mid (x,y)\in r\}\) &nbsp;สมาชิกตัวหลังทั้งหมด</div>
+    </div>
+    <div class="fm f rise" data-f="1">จากข้อ 4: &nbsp;\(D_r=\{1,2,3\},\ R_r=\{2,4,6\}\)</div>
+    <div class="cols c46">
+      <div class="f" data-f="2"><svg class="gr" id="g5"></svg><div class="cap">\(y=\sqrt{x-2}\): เงาบนแกน \(x\) = โดเมน, เงาบนแกน \(y\) = เรนจ์</div></div>
+      <div class="ex">
+        <h4>หลักการหา</h4>
+        <ul class="k">
+          <li><b>โดเมน:</b> ตัวส่วน \(\ne 0\), ในรูทที่สอง \(\ge 0\)</li>
+          <li><b>เรนจ์:</b> จัดรูป \(x\) ในเทอมของ \(y\) แล้วดูว่า \(y\) ใดใช้ได้</li>
+        </ul>
+        <div class="f rise" data-f="2">
+          <div>\(y=\sqrt{x-2}\Rightarrow x-2\ge 0\)</div>
+          <div>\(D_r=[2,\infty),\ R_r=[0,\infty)\)</div>
+        </div>
+        <div class="f rise" data-f="3" style="margin-top:4px;border-top:1px dashed #bbb;padding-top:3px">
+          <div>\(y=\dfrac{1}{x-3}\Rightarrow D_r=\mathbb R-\{3\}\)</div>
+          <div>\(x=3+\dfrac1y\Rightarrow R_r=\mathbb R-\{0\}\)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 inverse relation -->
+<section class="panel" id="p6" style="--c:#0091c2" data-short="อินเวอร์ส">
+  <div class="ph"><div class="n">6</div><h2>อินเวอร์สของความสัมพันธ์ <em>(inverse relation)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(r^{-1}=\{(y,x)\mid (x,y)\in r\}\) &nbsp;สลับตัวหน้ากับตัวหลัง</div>
+      <div class="fm">\(D_{r^{-1}}=R_r,\quad R_{r^{-1}}=D_r\)</div>
+    </div>
+    <div class="cols c46">
+      <div><svg class="gr" id="g6"></svg><div class="cap">กราฟของ \(r^{-1}\) คือภาพสะท้อน (reflection) ของ \(r\) ข้ามเส้น \(y=x\)</div></div>
+      <div class="ex">
+        <h4>แจกแจงสมาชิก</h4>
+        <div>\(\textcolor{#0091c2}{r=\{(1,2),(2,4),(3,6)\}}\)</div>
+        <div class="f rise" data-f="1">\(\textcolor{#f3722c}{r^{-1}=\{(2,1),(4,2),(6,3)\}}\)</div>
+        <div class="f rise" data-f="2" style="margin-top:6px">
+          <h4>เขียนแบบสมการ</h4>
+          <div>\(r:\ y=2x\)</div>
+          <div>สลับ \(x\leftrightarrow y:\ x=2y\)</div>
+          <div>\(r^{-1}:\ y=\dfrac{x}{2}\)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 function -->
+<section class="panel" id="p7" style="--c:#3a56d4" data-short="ฟังก์ชัน">
+  <div class="ph"><div class="n">7</div><h2>ฟังก์ชัน <em>(function)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(f\) เป็นฟังก์ชัน \(\iff\) ถ้า \((x,y_1)\in f\) และ \((x,y_2)\in f\) แล้ว \(y_1=y_2\)</div>
+      <div class="note" style="text-align:center"><b>\(x\) หนึ่งตัว จับคู่กับ \(y\) ได้เพียงตัวเดียว</b> (แต่ \(x\) หลายตัวไปที่ \(y\) เดียวกันได้)</div>
+    </div>
+    <svg class="gr t" id="e7" data-f="1"></svg>
+    <div class="f" data-f="2">
+      <div class="note" style="text-align:center;margin-bottom:2px"><b>การทดสอบด้วยเส้นตั้ง (vertical line test):</b> เส้นตั้งทุกเส้นตัดกราฟไม่เกิน 1 จุด</div>
+      <div class="cols">
+        <div><svg class="gr" id="g7a"></svg><div class="cap">\(y=x^2\) <span class="ok">✓ ฟังก์ชัน</span></div></div>
+        <div><svg class="gr" id="g7b"></svg><div class="cap">\(x=y^2\) <span class="no">✗ ไม่เป็นฟังก์ชัน</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 function A to B, notation, counting -->
+<section class="panel" id="p8" style="--c:#7b2cbf" data-short="ฟังก์ชันจาก A ไป B">
+  <div class="ph"><div class="n">8</div><h2>ฟังก์ชันจาก \(A\) ไป \(B\) <em>(notation &amp; counting)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(f:A\to B\iff f\) เป็นฟังก์ชัน, \(D_f=A\) และ \(R_f\subseteq B\)</div>
+      <div class="note" style="text-align:center">\(y=f(x)\) คือค่าของฟังก์ชัน (function value) ที่ \(x\)</div>
+    </div>
+    <div class="t" data-f="1">
+      <div class="machine"><div class="ball in">\(2\)</div><div class="arrow">➜</div><div class="box">\(f(x)=x^2+1\)</div><div class="arrow">➜</div><div class="ball out">\(5\)</div></div>
+      <div class="fm f rise" data-f="1" style="--d:1.8s">\(f(2)=2^2+1=5,\qquad f(-1)=(-1)^2+1=2\)</div>
+    </div>
+    <div class="ex f rise" data-f="2">
+      <h4>การนับจำนวนฟังก์ชัน: \(A=\{1,2\},\ B=\{a,b,c\}\)</h4>
+      <div class="slots">
+        <div class="slot"><small>เลือก \(f(1)\)</small><b>3</b></div>\(\times\)
+        <div class="slot"><small>เลือก \(f(2)\)</small><b>3</b></div>\(=\ 3^2=9\) ฟังก์ชัน
+      </div>
+      <div class="fm" style="margin-top:4px">จำนวนฟังก์ชันจาก \(A\) ไป \(B=n(B)^{\,n(A)}\)</div>
+    </div>
+    <div class="ex f rise" data-f="3">
+      <div class="fm">ถ้าต้องเป็น 1-1 (ห้ามซ้ำ): \(3\cdot 2=6\) ฟังก์ชัน</div>
+      <div class="fm">ฟังก์ชัน 1-1 จาก \(A\) ไป \(B=\dfrac{n(B)!}{(n(B)-n(A))!}\quad (n(A)\le n(B))\)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 one-to-one -->
+<section class="panel" id="p9" style="--c:#b5179e" data-short="ฟังก์ชัน 1-1">
+  <div class="ph"><div class="n">9</div><h2>ฟังก์ชันหนึ่งต่อหนึ่ง <em>(one-to-one, 1-1)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(f\) เป็นฟังก์ชัน 1-1 \(\iff f(x_1)=f(x_2)\Rightarrow x_1=x_2\)</div>
+      <div class="note" style="text-align:center"><b>\(y\) แต่ละตัว มาจาก \(x\) เพียงตัวเดียว</b> (ห้ามมีลูกศร 2 เส้นชี้เข้า \(y\) เดียวกัน)</div>
+    </div>
+    <div class="f" data-f="1">
+      <div class="note" style="text-align:center;margin-bottom:2px"><b>การทดสอบด้วยเส้นนอน (horizontal line test):</b> เส้นนอนทุกเส้นตัดกราฟไม่เกิน 1 จุด</div>
+      <div class="cols">
+        <div><svg class="gr" id="g9a"></svg><div class="cap">\(f(x)=2x+1\) <span class="ok">✓ 1-1</span></div></div>
+        <div><svg class="gr" id="g9b"></svg><div class="cap">\(g(x)=x^2\) <span class="no">✗ ไม่ 1-1</span></div></div>
+      </div>
+    </div>
+    <div class="ex f rise" data-f="2">
+      <h4>พิสูจน์ด้วยนิยาม</h4>
+      <div><span class="ok">✓</span> \(f(x_1)=f(x_2)\Rightarrow 2x_1+1=2x_2+1\Rightarrow x_1=x_2\)</div>
+      <div><span class="no">✗</span> \(g(-2)=g(2)=4\) แต่ \(-2\ne 2\) (หาตัวอย่างค้าน 1 คู่ก็พอ)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 onto -->
+<section class="panel" id="p10" style="--c:#d62828" data-short="ฟังก์ชันทั่วถึง">
+  <div class="ph"><div class="n">10</div><h2>ฟังก์ชันทั่วถึง <em>(onto)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(f:A\xrightarrow{\text{ทั่วถึง}}B\iff R_f=B\)</div>
+      <div class="note" style="text-align:center"><b>สมาชิกทุกตัวใน \(B\) ต้องถูกลูกศรชี้</b> (ไม่มีตัวไหนเหงา)</div>
+    </div>
+    <svg class="gr t" id="e10" data-f="1"></svg>
+    <div class="ex f rise" data-f="2">
+      <h4>พิสูจน์: \(f:\mathbb R\to\mathbb R\)</h4>
+      <div><span class="ok">✓</span> \(f(x)=2x+1\): ให้ \(y\in\mathbb R\) เลือก \(x=\dfrac{y-1}{2}\) จะได้ \(f(x)=y\)</div>
+      <div><span class="no">✗</span> \(g(x)=x^2\): \(y=-1\) ไม่มี \(x\) ที่ \(x^2=-1\) เพราะ \(R_g=[0,\infty)\ne\mathbb R\)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 four cases -->
+<section class="panel" id="p11" style="--c:#c05621" data-short="สี่กรณี">
+  <div class="ph"><div class="n">11</div><h2>1-1 × ทั่วถึง: สี่กรณี <em>(four cases)</em></h2></div>
+  <div class="pb">
+    <div class="four t" data-f="1">
+      <div></div><div class="hd">ทั่วถึง (onto)</div><div class="hd">ไม่ทั่วถึง</div>
+      <div class="rh">1-1</div>
+      <div class="cell gold"><svg class="gr" id="e11a"></svg><div class="lb"><b>1-1 ทั่วถึง</b> (bijection) ★</div></div>
+      <div class="cell"><svg class="gr" id="e11b"></svg><div class="lb">1-1 แต่ \(c\) ไม่ถูกชี้</div></div>
+      <div class="rh">ไม่ 1-1</div>
+      <div class="cell"><svg class="gr" id="e11c"></svg><div class="lb">ทั่วถึง แต่ \(2,3\) ชี้ \(b\) ซ้ำ</div></div>
+      <div class="cell"><svg class="gr" id="e11d"></svg><div class="lb">ซ้ำ และ \(c\) ไม่ถูกชี้</div></div>
+    </div>
+    <div class="ex f rise" data-f="2">
+      <div>ถ้า \(A,B\) เป็นเซตจำกัด และ \(f:A\xrightarrow[\text{ทั่วถึง}]{1-1}B\) แล้ว \(n(A)=n(B)\)</div>
+      <div class="note">จำนวนฟังก์ชัน 1-1 ทั่วถึงจาก \(A\) ไป \(B\) เมื่อ \(n(A)=n(B)=n\) คือ \(n!\)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 inverse function -->
+<section class="panel" id="p12" style="--c:#0e7490" data-short="ฟังก์ชันผกผัน">
+  <div class="ph"><div class="n">12</div><h2>ฟังก์ชันผกผัน <em>(inverse function)</em></h2></div>
+  <div class="pb">
+    <div class="def">
+      <div class="fm">\(f^{-1}\) เป็นฟังก์ชัน \(\iff f\) เป็นฟังก์ชัน 1-1</div>
+      <div class="fm" style="font-size:.98em">\(f(f^{-1}(x))=x,\quad f^{-1}(f(x))=x,\quad D_{f^{-1}}=R_f\)</div>
+    </div>
+    <div class="cols c64">
+      <div class="alg" data-zoom="1-3">
+        <div class="row"><span class="tag">โจทย์</span>\(f(x)=\dfrac{2x+1}{x-3}\)</div>
+        <div class="row f rise" data-f="1"><span class="tag">① เขียน</span>\(y=\dfrac{2x+1}{x-3}\)</div>
+        <div class="row f rise" data-f="2"><span class="tag">② สลับ</span>\(x=\dfrac{2y+1}{y-3}\)</div>
+        <div class="f rise" data-f="3">
+          <div class="row"><span class="tag">③ แก้หา \(y\)</span>\(xy-3x=2y+1\)</div>
+          <div class="row" style="padding-left:96px">\(y(x-2)=3x+1\)</div>
+          <div class="row" style="padding-left:40px;font-size:1.08em">\(\boxed{f^{-1}(x)=\dfrac{3x+1}{x-2}}\)</div>
+        </div>
+      </div>
+      <div class="f" data-f="4"><svg class="gr" id="g12"></svg><div class="cap">\(x^2\) ไม่ 1-1 บน \(\mathbb R\) จำกัด \(x\ge 0\) จึงได้ \(f^{-1}(x)=\sqrt{x}\)</div></div>
+    </div>
+    <div class="note f rise" data-f="3">ตรวจ: \(D_f=\mathbb R-\{3\}=R_{f^{-1}}\) และ \(R_f=\mathbb R-\{2\}=D_{f^{-1}}\)</div>
+  </div>
+</section>
+
+<footer>
+  <div>คู่อันดับ → ผลคูณคาร์ทีเซียน → ความสัมพันธ์ → โดเมน/เรนจ์/อินเวอร์ส → ฟังก์ชัน → 1-1 / ทั่วถึง → ฟังก์ชันผกผัน</div>
+  <div class="nx">เรื่องถัดไป: ฟังก์ชันประกอบ (composite function) \((g\circ f)(x)=g(f(x))\)</div>
+</footer>
+</div>
+
+<canvas id="laser"></canvas>
+<div id="tools">
+  <button id="bLaser" title="พอยเตอร์ (laser pointer)" aria-label="พอยเตอร์"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+  <button id="bOv" title="ภาพรวม (overview)" aria-label="ภาพรวม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></button>
+  <button id="bFs" title="เต็มจอ (full screen)" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<script>
+/* ================= SVG helpers ================= */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,a={},p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function tx(p,x,y,s,a={}){const t=el('text',{x,y,'text-anchor':'middle',...a},p);t.textContent=s;return t;}
+function grp(p,k,kind='f',a={}){const g=el('g',{class:kind,...a},p);if(k!=null)g.dataset.f=k;return g;}
+const $=id=>document.getElementById(id);
+
+function graph(svg,o){
+  const {w,h,xmin,xmax,ymin,ymax}=o, pad=o.pad??22, step=o.tick??1;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const X=x=>pad+(x-xmin)/(xmax-xmin)*(w-2*pad), Y=y=>h-pad-(y-ymin)/(ymax-ymin)*(h-2*pad);
+  const id='cp'+Math.random().toString(36).slice(2,8);
+  const cp=el('clipPath',{id},el('defs',{},svg));
+  el('rect',{x:X(xmin),y:Y(ymax),width:X(xmax)-X(xmin),height:Y(ymin)-Y(ymax)},cp);
+  for(let x=Math.ceil(xmin);x<=xmax;x++) el('line',{x1:X(x),x2:X(x),y1:Y(ymin),y2:Y(ymax),class:'grid'},svg);
+  for(let y=Math.ceil(ymin);y<=ymax;y++) el('line',{y1:Y(y),y2:Y(y),x1:X(xmin),x2:X(xmax),class:'grid'},svg);
+  el('line',{x1:X(xmin),x2:X(xmax)+10,y1:Y(0),y2:Y(0),class:'axis','marker-end':'url(#ah)'},svg);
+  el('line',{x1:X(0),x2:X(0),y1:Y(ymin),y2:Y(ymax)-10,class:'axis','marker-end':'url(#ah)'},svg);
+  tx(svg,X(xmax)+14,Y(0)+4,'x',{class:'mi','font-size':16});
+  tx(svg,X(0),Y(ymax)-14,'y',{class:'mi','font-size':16});
+  if(o.ticks!==false){
+    for(let x=Math.ceil(xmin/step)*step;x<=xmax;x+=step) if(x) tx(svg,X(x),Y(0)+14,x,{class:'tick'});
+    for(let y=Math.ceil(ymin/step)*step;y<=ymax;y+=step) if(y) tx(svg,X(0)-8,Y(y)+4,y,{class:'tick','text-anchor':'end'});
+  }
+  const G={X,Y,svg,clip:`url(#${id})`};
+  G.curve=(fn,a,b,attrs={},p=svg)=>{let d='',pen=false;const n=160;
+    for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=fn(x);
+      if(!isFinite(y)||y<ymin-3||y>ymax+3){pen=false;continue;}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1);pen=true;}
+    return el('path',{d,fill:'none','stroke-width':3,'stroke-linecap':'round',pathLength:1,'clip-path':G.clip,...attrs},p);};
+  G.pt=(x,y,attrs={},p=svg)=>el('circle',{cx:X(x),cy:Y(y),r:6,class:'dot',...attrs},p);
+  G.seg=(x1,y1,x2,y2,attrs={},p=svg)=>el('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),...attrs},p);
+  return G;
+}
+
+/* egg (arrow) diagram */
+function egg(p,o){
+  const {x=0,y=0,w=280,h=165,A,B,pairs,la='A',lb='B',base=0,stag=.35,colors,bad=[],lonely=[],ca='#ffe3ec',cb='#e3ecff',col}=o;
+  const g=el('g',{transform:`translate(${x},${y})`},p);
+  const cxA=w*.2,cxB=w*.8,cy=h/2+9,rx=Math.min(w*.15,46),ry=h*.4;
+  el('ellipse',{cx:cxA,cy,rx,ry,fill:ca,stroke:col||'#999',class:'eggE','stroke-opacity':.55},g);
+  el('ellipse',{cx:cxB,cy,rx,ry,fill:cb,stroke:col||'#999',class:'eggE','stroke-opacity':.55},g);
+  tx(g,cxA,cy-ry-5,la,{class:'mi','font-size':17,'font-weight':'bold'});
+  tx(g,cxB,cy-ry-5,lb,{class:'mi','font-size':17,'font-weight':'bold'});
+  const pos=(arr,cx)=>{const sp=Math.min(32,(2*ry-34)/Math.max(1,arr.length-1));return arr.map((v,i)=>({x:cx,y:cy+(i-(arr.length-1)/2)*sp}));};
+  const PA=pos(A,cxA),PB=pos(B,cxB);
+  pairs.forEach(([a,b],i)=>{
+    const s=PA[A.indexOf(a)],t=PB[B.indexOf(b)];
+    const x1=s.x+14,y1=s.y,x2=t.x-15,y2=t.y,mx=(x1+x2)/2,my=(y1+y2)/2-12;
+    const isBad=bad.includes(i);
+    const c=colors?colors[i]:(col||'#555');
+    const ag=el('g',{class:'arr'+(isBad?' bad':''),style:`--d:${(base+i*stag).toFixed(2)}s`},g);
+    el('path',{d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`,class:'ln',stroke:c,pathLength:1},ag);
+    const ang=Math.atan2(y2-my,x2-mx),L=10,W=5;
+    const p1=[x2-L*Math.cos(ang)+W*Math.sin(ang),y2-L*Math.sin(ang)-W*Math.cos(ang)],p2=[x2-L*Math.cos(ang)-W*Math.sin(ang),y2-L*Math.sin(ang)+W*Math.cos(ang)];
+    el('polygon',{points:`${x2},${y2} ${p1} ${p2}`,class:'hd',fill:c},ag);
+  });
+  A.forEach((v,i)=>tx(g,PA[i].x,PA[i].y+6,v,{class:isNaN(v)?'mi':'m','font-size':18}));
+  B.forEach((v,i)=>{tx(g,PB[i].x,PB[i].y+6,v,{class:isNaN(v)?'mi':'m','font-size':18});
+    if(lonely.includes(v)) el('circle',{cx:PB[i].x,cy:PB[i].y,r:13,class:'lonely'},g);});
+  return g;
+}
+
+/* sweeping line tests */
+const SWEEPS=[];
+function sweep(G,o){
+  const g=el('g',{},G.svg);
+  const line=el('line',{'stroke-width':3,'stroke-dasharray':'7 4'},g);
+  const dots=[0,1].map(()=>el('circle',{r:7,stroke:'#fff','stroke-width':2},g));
+  const S={G,...o,line,dots,panel:G.svg.closest('.panel'),frag:G.svg.closest('[data-f]')};
+  SWEEPS.push(S);setSweep(S,o.still);return S;
+}
+function setSweep(S,c){
+  const {G,dir}=S,b=G.svg.viewBox.baseVal,hits=S.hits(c),bad=hits.length>1,col=bad?'#d62828':'#1f9d55';
+  if(dir==='v') Object.assign(S.line,{}),S.line.setAttribute('x1',G.X(c)),S.line.setAttribute('x2',G.X(c)),S.line.setAttribute('y1',8),S.line.setAttribute('y2',b.height-8);
+  else S.line.setAttribute('y1',G.Y(c)),S.line.setAttribute('y2',G.Y(c)),S.line.setAttribute('x1',8),S.line.setAttribute('x2',b.width-8);
+  S.line.setAttribute('stroke',col);
+  S.dots.forEach((d,i)=>{const h=hits[i];d.style.display=h?'':'none';if(h){d.setAttribute('cx',G.X(h[0]));d.setAttribute('cy',G.Y(h[1]));d.setAttribute('fill',col);}});
+}
+function tickSweeps(t){
+  for(const S of SWEEPS){
+    const live=S.panel.classList.contains('cur')&&(!S.frag||S.frag.classList.contains('on'));
+    if(live){const u=(Math.sin(t/1000*2*Math.PI/S.period)+1)/2;setSweep(S,S.a+(S.b-S.a)*u);}
+  }
+  requestAnimationFrame(tickSweeps);
+}
+
+/* ================= build figures ================= */
+function build(){
+  // P1
+  {const G=graph($('g1'),{w:280,h:250,xmin:0,xmax:6,ymin:0,ymax:6});
+   const f=grp(G.svg,1);
+   [[2,5,'#e63973',0],[5,2,'#3a56d4',.5]].forEach(([x,y,c,d])=>{
+     G.seg(x,0,x,y,{stroke:c,'stroke-dasharray':'4 4','stroke-width':1.5},f);G.seg(0,y,x,y,{stroke:c,'stroke-dasharray':'4 4','stroke-width':1.5},f);
+     G.pt(x,y,{fill:c,class:'dot pop',style:`--d:${d}s`},f);
+     tx(f,G.X(x)+(x<3?-2:2),G.Y(y)-12,`(${x}, ${y})`,{class:'m','font-size':17,fill:c,style:`fill:${c}`});});}
+  // P2
+  {const G=graph($('g2'),{w:260,h:175,xmin:0,xmax:4,ymin:0,ymax:6});
+   const f=grp(G.svg,1,'t');let i=0;
+   for(const a of [1,2,3]) for(const b of [4,5]) G.pt(a,b,{fill:'#f3722c',class:'dot pop',style:`--d:${(i++*.3).toFixed(1)}s`},f);}
+  // P3
+  {const G=graph($('g3'),{w:270,h:250,xmin:0,xmax:5,ymin:0,ymax:5});
+   const f=grp(G.svg,1);
+   el('polygon',{points:[[.6,1.2],[.6,4.5],[3.9,4.5]].map(([x,y])=>G.X(x)+','+G.Y(y)).join(' '),fill:'#ffd43b','fill-opacity':.25},f);
+   G.seg(0,0,5,5,{stroke:'#d99a00','stroke-dasharray':'6 4','stroke-width':2},f);
+   tx(f,G.X(4.75),G.Y(4.3),'y = x',{class:'mi','font-size':14});
+   for(let x=1;x<=4;x++)for(let y=1;y<=4;y++) G.pt(x,y,{fill:'#c9cbd8',r:5});
+   let i=0;for(let x=1;x<=4;x++)for(let y=1;y<=4;y++) if(x<y) G.pt(x,y,{fill:'#e0a100',r:7.5,class:'dot pop',style:`--d:${(.4+i++*.25).toFixed(2)}s`},f);}
+  // P4
+  {const cols=['#e63973','#f3722c','#3a56d4','#7b2cbf'],P=[[1,2],[2,4],[3,2],[3,6]];
+   const s=$('e4');s.setAttribute('viewBox','0 0 280 200');
+   const t=grp(s,1,'t');
+   egg(t,{w:280,h:200,A:['1','2','3'],B:['2','4','6'],pairs:P.map(([a,b])=>[a+'',b+'']),colors:cols,stag:1,ca:'#eaf6dc',cb:'#fff1d6',col:'#4c9a0e'});
+   const G=graph($('g4'),{w:250,h:220,xmin:0,xmax:4,ymin:0,ymax:7});
+   const f=grp(G.svg,1,'t');
+   P.forEach(([x,y],i)=>{G.pt(x,y,{fill:cols[i],r:7,class:'dot pop',style:`--d:${i+.4}s`},f);});}
+  // P5
+  {const G=graph($('g5'),{w:280,h:200,xmin:-.6,xmax:9,ymin:-.8,ymax:4});
+   const f=$('g5').closest('[data-f]');
+   G.curve(x=>Math.sqrt(x-2),2,9,{stroke:'#16a085',class:'draw'});
+   G.pt(2,0,{fill:'#16a085',r:5});
+   el('rect',{x:G.X(2),y:G.Y(0)-6,width:G.X(9)-G.X(2),height:12,rx:6,fill:'#ff6b6b','fill-opacity':.45,class:'growx',style:'--d:1s'},G.svg);
+   el('rect',{x:G.X(0)-6,y:G.Y(3.6),width:12,height:G.Y(0)-G.Y(3.6),rx:6,fill:'#4d7cfe','fill-opacity':.45,class:'growy',style:'--d:1.8s'},G.svg);
+   tx(G.svg,G.X(6),G.Y(0)+30,'D = [2, ∞)',{class:'m','font-size':15,style:'fill:#d64545'});
+   tx(G.svg,G.X(0)+48,G.Y(3.3),'R = [0, ∞)',{class:'m','font-size':15,style:'fill:#2f5bd8'});}
+  // P6
+  {const G=graph($('g6'),{w:270,h:255,xmin:0,xmax:7,ymin:0,ymax:7});
+   G.seg(0,0,7,7,{stroke:'#888','stroke-dasharray':'6 4','stroke-width':2});
+   tx(G.svg,G.X(6.3),G.Y(6.8),'y = x',{class:'mi','font-size':14});
+   const f2=grp(G.svg,2);
+   G.curve(x=>2*x,0,3.5,{stroke:'#0091c2',class:'draw','stroke-width':2.5},f2);
+   G.curve(x=>x/2,0,7,{stroke:'#f3722c',class:'draw','stroke-width':2.5,style:'--d:.4s'},f2);
+   const f=grp(G.svg,1);
+   [[1,2],[2,4],[3,6]].forEach(([a,b],i)=>{
+     G.seg(a,b,b,a,{stroke:'#aaa','stroke-dasharray':'3 3','stroke-width':1.5},f);
+     G.pt(b,a,{fill:'#f3722c',r:7,class:'dot fly',style:`--d:${i*.45}s;--tx:${G.X(a)-G.X(b)}px;--ty:${G.Y(b)-G.Y(a)}px`},f);});
+   [[1,2],[2,4],[3,6]].forEach(([a,b])=>G.pt(a,b,{fill:'#0091c2',r:7}));}
+  // P7
+  {const s=$('e7');s.setAttribute('viewBox','0 0 620 175');
+   egg(s,{x:10,w:270,h:165,A:['1','2','3'],B:['2','4','6'],pairs:[['1','2'],['2','4'],['3','2']],col:'#3a56d4',ca:'#e6ecff',cb:'#eef9e8'});
+   egg(s,{x:330,w:270,h:165,A:['1','2','3'],B:['2','4','6'],pairs:[['1','2'],['2','4'],['3','2'],['3','6']],bad:[2,3],col:'#3a56d4',ca:'#e6ecff',cb:'#eef9e8'});
+   tx(s,145,172,'✓ ฟังก์ชัน',{style:'fill:#1f9d55;font:600 16px Kanit'});
+   tx(s,465,172,'✗ ไม่เป็นฟังก์ชัน: 3 คู่กับ 2 และ 6',{style:'fill:#d62828;font:600 16px Kanit'});
+   const A=graph($('g7a'),{w:300,h:150,xmin:-3,xmax:3,ymin:-.5,ymax:5,ticks:false});
+   A.curve(x=>x*x,-3,3,{stroke:'#3a56d4'});
+   sweep(A,{dir:'v',a:-2.1,b:2.1,still:1.5,period:4,hits:c=>[[c,c*c]]});
+   const B=graph($('g7b'),{w:300,h:150,xmin:-.5,xmax:5,ymin:-2.6,ymax:2.6,ticks:false});
+   B.curve(y=>Math.sqrt(y),0,6,{stroke:'#3a56d4'});B.curve(y=>-Math.sqrt(y),0,6,{stroke:'#3a56d4'});
+   sweep(B,{dir:'v',a:.2,b:4.5,still:3,period:4,hits:c=>c>0?[[c,Math.sqrt(c)],[c,-Math.sqrt(c)]]:[[0,0]]});}
+  // P9
+  {const A=graph($('g9a'),{w:260,h:180,xmin:-2.5,xmax:2.5,ymin:-2.5,ymax:5,ticks:false});
+   A.curve(x=>2*x+1,-3,3,{stroke:'#b5179e'});
+   sweep(A,{dir:'h',a:-2,b:4.5,still:3,period:4,hits:c=>[[(c-1)/2,c]]});
+   const B=graph($('g9b'),{w:260,h:180,xmin:-2.5,xmax:2.5,ymin:-.5,ymax:5,ticks:false});
+   B.curve(x=>x*x,-3,3,{stroke:'#b5179e'});
+   sweep(B,{dir:'h',a:.3,b:4.5,still:4,period:4,hits:c=>c>0?[[Math.sqrt(c),c],[-Math.sqrt(c),c]]:[[0,0]]});}
+  // P10
+  {const s=$('e10');s.setAttribute('viewBox','0 0 620 180');
+   egg(s,{x:10,w:270,h:165,A:['1','2','3'],B:['a','b'],pairs:[['1','a'],['2','b'],['3','b']],col:'#d62828',ca:'#ffe6e6',cb:'#e8f1ff'});
+   egg(s,{x:330,w:270,h:165,A:['1','2'],B:['a','b','c'],pairs:[['1','a'],['2','b']],lonely:['c'],col:'#d62828',ca:'#ffe6e6',cb:'#e8f1ff'});
+   tx(s,145,177,'✓ ทั่วถึง: R = B',{style:'fill:#1f9d55;font:600 16px Kanit'});
+   tx(s,465,177,'✗ ไม่ทั่วถึง: c ไม่ถูกชี้',{style:'fill:#d62828;font:600 16px Kanit'});}
+  // P11
+  {const mk=(id,A,B,P,lon=[])=>{const s=$(id);s.setAttribute('viewBox','0 0 260 128');
+     egg(s,{w:260,h:124,A,B,pairs:P,lonely:lon,col:'#c05621',ca:'#fff0e0',cb:'#e9f5ff',stag:.3});};
+   mk('e11a',['1','2','3'],['a','b','c'],[['1','a'],['2','b'],['3','c']]);
+   mk('e11b',['1','2'],['a','b','c'],[['1','a'],['2','b']],['c']);
+   mk('e11c',['1','2','3'],['a','b'],[['1','a'],['2','b'],['3','b']]);
+   mk('e11d',['1','2','3'],['a','b','c'],[['1','a'],['2','b'],['3','b']],['c']);}
+  // P12
+  {const G=graph($('g12'),{w:250,h:240,xmin:-.5,xmax:4.5,ymin:-.5,ymax:4.5});
+   G.seg(-.5,-.5,4.5,4.5,{stroke:'#888','stroke-dasharray':'6 4','stroke-width':2});
+   G.curve(x=>x*x,0,2.2,{stroke:'#0e7490',class:'draw'});
+   G.curve(x=>Math.sqrt(x),0,4.5,{stroke:'#f3722c',class:'draw',style:'--d:.9s'});
+   tx(G.svg,G.X(1.25),G.Y(3.6),'y = x²',{class:'mi','font-size':15,style:'fill:#0e7490'});
+   tx(G.svg,G.X(3.7),G.Y(1.45),'y = √x',{class:'mi','font-size':15,style:'fill:#f3722c'});}
+}
+
+/* ================= camera & steps ================= */
+const canvas=$('canvas'),CW=2800,CH=1980;
+let cam={cx:CW/2,cy:CH/2,s:.3},anim=null;
+function apply(c){canvas.style.transform=`translate(${innerWidth/2-c.cx*c.s}px,${innerHeight/2-c.cy*c.s}px) scale(${c.s})`;}
+function rectOf(e){const r=e.getBoundingClientRect(),c=canvas.getBoundingClientRect();return{x:(r.left-c.left)/cam.s,y:(r.top-c.top)/cam.s,w:r.width/cam.s,h:r.height/cam.s};}
+function fit(r,pad){const s=Math.min(innerWidth/(r.w+2*pad),innerHeight/(r.h+2*pad));return{cx:r.x+r.w/2,cy:r.y+r.h/2,s};}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function fly(to,instant){
+  cancelAnimationFrame(anim);
+  if(instant){cam=to;apply(cam);return;}
+  const from={...cam},d=Math.hypot(to.cx-from.cx,to.cy-from.cy),span=innerWidth/Math.min(from.s,to.s);
+  const dip=Math.max(0,Math.min(1.1,d/span-.15));             // zoom out in the middle of long trips
+  const dur=Math.min(1700,750+d*.45),t0=performance.now();
+  const ls0=Math.log(from.s),ls1=Math.log(to.s);
+  const f=now=>{let t=Math.min(1,(now-t0)/dur),e=ease(t);
+    cam={cx:from.cx+(to.cx-from.cx)*e,cy:from.cy+(to.cy-from.cy)*e,s:Math.exp(ls0+(ls1-ls0)*e-dip*Math.sin(Math.PI*e))};
+    apply(cam);if(t<1)anim=requestAnimationFrame(f);};
+  anim=requestAnimationFrame(f);
+}
+const panels=[...document.querySelectorAll('.panel')];
+const steps=[{ov:1}];
+panels.forEach(p=>{const m=Math.max(0,...[...p.querySelectorAll('[data-f]')].map(e=>+e.dataset.f));for(let k=0;k<=m;k++)steps.push({p,k});});
+steps.push({ov:1,final:1});
+let cur=0,ovView=false;
+function inRange(spec,k){const [a,b]=spec.split('-').map(Number);return k>=a&&k<=(b??a);}
+function go(i,instant){
+  cur=Math.max(0,Math.min(steps.length-1,i));const st=steps[cur];
+  document.body.classList.toggle('final',!!st.final);
+  panels.forEach(p=>{const on=p===st.p;p.classList.toggle('cur',on);
+    p.querySelectorAll('[data-f]').forEach(e=>e.classList.toggle('on',on&&+e.dataset.f<=st.k));});
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('here',!!(st.p&&c.dataset.p===st.p.id)));
+  ovView=!!st.ov;$('bOv').classList.toggle('act',ovView);
+  if(st.ov) fly(fit({x:0,y:0,w:CW,h:CH},12),instant);
+  else{const z=[...st.p.querySelectorAll('[data-zoom]')].find(e=>inRange(e.dataset.zoom,st.k));
+    fly(fit(rectOf(z||st.p),z?40:18),instant);}
+}
+function goPanel(p){go(steps.findIndex(s=>s.p===p));}
+
+/* ribbon */
+panels.forEach((p,i)=>{const c=document.createElement('div');c.className='chip';c.dataset.p=p.id;
+  c.style.setProperty('--c',getComputedStyle(p).getPropertyValue('--c'));c.style.setProperty('--i',i);
+  c.innerHTML=`<b>${i+1}</b>${p.dataset.short}`;c.onclick=e=>{e.stopPropagation();goPanel(p);};$('ribbon').appendChild(c);});
+
+/* input */
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(steps.length-1);
+  else if(e.key==='o'||e.key==='O'||e.key==='Escape')overview();
+  else if(e.key==='l'||e.key==='L')setLaser(!laser);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(e.key==='p'||e.key==='P')window.print();
+});
+function overview(){if(ovView){go(cur);}else{ovView=true;$('bOv').classList.add('act');fly(fit({x:0,y:0,w:CW,h:CH},12));}}
+addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);
+  const k=Math.exp(-e.deltaY*.0015),s2=Math.min(8,Math.max(.15,cam.s*k));
+  const px=cam.cx+(e.clientX-innerWidth/2)/cam.s,py=cam.cy+(e.clientY-innerHeight/2)/cam.s;
+  cam={cx:px-(e.clientX-innerWidth/2)/s2,cy:py-(e.clientY-innerHeight/2)/s2,s:s2};apply(cam);},{passive:false});
+['gesturestart','gesturechange','dblclick'].forEach(t=>addEventListener(t,e=>e.preventDefault(),{passive:false}));
+
+/* touch / mouse gestures: tap = next (left edge = back), swipe = next/back, drag = pan, pinch = zoom */
+const touches=new Map();let G=null;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+const isUI=e=>e.target.closest&&e.target.closest('#tools,.chip');
+let idleT;function wakeTools(){$('tools').classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>$('tools').classList.add('idle'),6000);}
+const inCorner=e=>e.clientX>innerWidth-220&&e.clientY<100;
+addEventListener('pointerdown',e=>{if(inCorner(e)&&$('tools').classList.contains('idle')){e.stopImmediatePropagation();wakeTools();CORNER=e.pointerId;}},true);
+addEventListener('pointerup',e=>{if(e.pointerId===CORNER){e.stopImmediatePropagation();CORNER=null;}},true);
+let CORNER=null;
+addEventListener('pointerdown',e=>{
+  if(isUI(e))return;
+  if(laser){laserAt(e,true);return;}
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(touches.size===1)G={x:e.clientX,y:e.clientY,t:performance.now(),c:{...cam},moved:false,pinch:false};
+  else if(touches.size===2&&G){const [a,b]=[...touches.values()];cancelAnimationFrame(anim);
+    Object.assign(G,{pinch:true,moved:true,d0:dist(a,b),m0:mid(a,b),c:{...cam}});}
+});
+addEventListener('pointermove',e=>{
+  if(laser){if(e.pointerType==='mouse'||e.buttons||LP.down)laserAt(e);return;}
+  if(!touches.has(e.pointerId)||!G)return;
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const W2=innerWidth/2,H2=innerHeight/2;
+  if(G.pinch&&touches.size>=2){const [a,b]=[...touches.values()],m=mid(a,b);
+    const s2=Math.min(8,Math.max(.15,G.c.s*dist(a,b)/G.d0));
+    const px=G.c.cx+(G.m0.x-W2)/G.c.s,py=G.c.cy+(G.m0.y-H2)/G.c.s;
+    cam={cx:px-(m.x-W2)/s2,cy:py-(m.y-H2)/s2,s:s2};apply(cam);}
+  else if(!G.pinch){const dx=e.clientX-G.x,dy=e.clientY-G.y;
+    if(Math.hypot(dx,dy)>12)G.moved=true;
+    if(G.moved){cancelAnimationFrame(anim);cam={...G.c,cx:G.c.cx-dx/G.c.s,cy:G.c.cy-dy/G.c.s};apply(cam);}}
+});
+function endPointer(e){
+  if(laser){LP.down=false;LP.t=performance.now();return;}
+  if(!touches.delete(e.pointerId)||!G||touches.size)return;
+  const dt=performance.now()-G.t,dx=e.clientX-G.x,dy=e.clientY-G.y;
+  if(!G.pinch&&e.type==='pointerup'){
+    if(!G.moved){const p=e.target.closest&&e.target.closest('.panel');
+      if(p&&(ovView||!p.classList.contains('cur')))goPanel(p);
+      else if(e.clientX<innerWidth*.2)go(cur-1);else go(cur+1);}
+    else if(dt<600&&Math.abs(dx)>60&&Math.abs(dx)>1.4*Math.abs(dy))go(dx<0?cur+1:cur-1);
+  }
+  G=null;
+}
+addEventListener('pointerup',endPointer);addEventListener('pointercancel',endPointer);
+
+/* laser pointer */
+const LC=$('laser'),LX=LC.getContext('2d');let laser=false,trail=[];const LP={x:0,y:0,down:false,t:-1e9,mouse:false};
+function sizeLaser(){const r=devicePixelRatio||1;LC.width=innerWidth*r;LC.height=innerHeight*r;LX.setTransform(r,0,0,r,0,0);}
+function laserAt(e,down){const now=performance.now();Object.assign(LP,{x:e.clientX,y:e.clientY,t:now,mouse:e.pointerType==='mouse'});if(down)LP.down=true;
+  trail.push({x:e.clientX,y:e.clientY,t:now});}
+function setLaser(on){laser=on;document.body.classList.toggle('laser',on);$('bLaser').classList.toggle('act',on);trail=[];LP.down=false;LP.t=-1e9;}
+function drawLaser(now){
+  LX.clearRect(0,0,innerWidth,innerHeight);
+  trail=trail.filter(p=>now-p.t<450);
+  LX.lineCap='round';LX.lineJoin='round';
+  for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],f=1-(now-b.t)/450;
+    LX.strokeStyle=`rgba(255,45,70,${(f*.55).toFixed(3)})`;LX.lineWidth=3+9*f;LX.beginPath();LX.moveTo(a.x,a.y);LX.lineTo(b.x,b.y);LX.stroke();}
+  if(laser){const age=now-LP.t,alpha=LP.down||LP.mouse?1:Math.max(0,1-age/400);
+    if(alpha>0){const g=LX.createRadialGradient(LP.x,LP.y,0,LP.x,LP.y,26);
+      g.addColorStop(0,`rgba(255,255,255,${alpha})`);g.addColorStop(.22,`rgba(255,60,80,${alpha})`);g.addColorStop(1,'rgba(255,0,40,0)');
+      LX.fillStyle=g;LX.beginPath();LX.arc(LP.x,LP.y,26,0,7);LX.fill();}}
+  requestAnimationFrame(drawLaser);
+}
+sizeLaser();requestAnimationFrame(drawLaser);
+
+/* buttons */
+const tap=(id,f)=>$(id).addEventListener('click',e=>{e.stopPropagation();f();});
+tap('bLaser',()=>{setLaser(!laser);wakeTools();});
+wakeTools();
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&inCorner(e))wakeTools();});
+tap('bOv',()=>{overview();wakeTools();});
+const fsEl=document.documentElement,fsReq=fsEl.requestFullscreen||fsEl.webkitRequestFullscreen,fsExit=document.exitFullscreen||document.webkitExitFullscreen;
+if(!fsReq)$('bFs').style.display='none';
+tap('bFs',()=>{(document.fullscreenElement||document.webkitFullscreenElement)?fsExit.call(document):fsReq.call(fsEl);});
+addEventListener('resize',()=>{sizeLaser();go(cur,true);});
+addEventListener('beforeprint',()=>{panels.forEach(p=>p.classList.remove('cur'));});
+addEventListener('afterprint',()=>go(cur,true));
+
+function start(){
+  if(window.renderMathInElement)
+  renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+  build();go(0,true);requestAnimationFrame(tickSweeps);
+}
+addEventListener('DOMContentLoaded',()=>{ (document.fonts?document.fonts.ready:Promise.resolve()).then(start); });
+</script>
+</body>
+</html>
