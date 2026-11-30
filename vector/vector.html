@@ -109,6 +109,7 @@ ul.k{margin:2px 0;padding-left:20px}ul.k li{margin:1px 0}
 .on .arr .ln{stroke-dasharray:1 1;animation:draw .6s var(--d,0s) ease-out both}
 .on .arr .hd{animation:fade .2s calc(var(--d,0s) + .5s) both}
 .arrd .lnd{fill:none}
+#p2:not(.cur) .vcopy,#g2:has(.k3.on) .vcopy{visibility:hidden}
 .on .arrd{animation:fade .6s var(--d,0s) both}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{0%{transform:scale(0);opacity:0}65%{transform:scale(1.45);opacity:1}100%{transform:scale(1)}}
@@ -254,7 +255,7 @@ body.laser,body.laser .panel{cursor:none}
       <div class="ex">
         <div class="f rise" data-f="1"><h4>\(\vec u+\vec v\)</h4>ยกหางของ \(\vec v\) ไปต่อที่หัวของ \(\vec u\) แล้วลากจากหางแรกถึงหัวสุดท้าย</div>
         <div class="f rise" data-f="2" style="margin-top:4px"><h4>สี่เหลี่ยมด้านขนาน (parallelogram)</h4>เส้นทแยงมุมจากจุดเริ่มต้น \(=\vec u+\vec v\)</div>
-        <div class="f rise" data-f="3" style="margin-top:4px"><h4>\(\vec u-\vec v\)</h4>ลากจาก<b>หัวของ \(\vec v\)</b> ไป<b>หัวของ \(\vec u\)</b></div>
+        <div class="f rise" data-f="3" style="margin-top:4px"><h4>\(\vec u-\vec v=\vec u+(-\vec v)\)</h4>ใช้ \(\vec u\) ด้านบน ต่อด้วย \(-\vec v\) ด้านขวา (หางต่อหัว) ได้เส้นทแยงมุมลง จาก<b>หัวของ \(\vec v\)</b> ไป<b>หัวของ \(\vec u\)</b></div>
       </div>
     </div>
     <div class="def f rise" data-f="4">
@@ -639,11 +640,15 @@ function build(){
    V.vec(0,0,3,1,cu);V.lab(1.7,.25,'u',cu);
    V.vec(0,0,1,2,cv);V.lab(.2,1.25,'v',cv);
    const f=grp(G.svg,1);
-   const g=el('g',{class:'fly',style:`--tx:${G.X(0)-G.X(3)}px;--ty:${G.Y(0)-G.Y(1)}px`},f);
+   const g=el('g',{class:'fly vcopy',style:`--tx:${G.X(0)-G.X(3)}px;--ty:${G.Y(0)-G.Y(1)}px`},f);
    V.vec(3,1,4,3,cv,{},g);V.lab(3.85,1.75,'v',cv,17,g);
    V.vec(0,0,4,3,cs,{d:1.1,w:4},f);V.lab(4.15,3.4,[['u',1],[' + ',0],['v',1]],cs,17,f);
    const f2=grp(G.svg,2);V.vec(1,2,4,3,cu,{dash:'5 4',w:2},f2);
-   const f3=grp(G.svg,3);V.vec(1,2,3,1,cd,{w:3.5},f3);V.lab(3.35,.35,[['u',1],[' − ',0],['v',1]],cd,16,f3);}
+   const f3=grp(G.svg,3,'f k3');
+   G.seg(1,2,4,3,{stroke:cu,'stroke-width':11,'stroke-opacity':.22,'stroke-linecap':'round',class:'rise'},f3);
+   V.vec(1,2,4,3,cu,{w:4.2},f3);V.lab(2.45,2.85,'u',cu,17,f3);
+   V.vec(4,3,3,1,'#d62828',{w:4,d:.7},f3);V.lab(3.95,1.75,[['−',0],['v',1]],'#d62828',17,f3);
+   V.vec(1,2,3,1,cd,{w:4,d:1.5},f3);V.lab(3.35,.35,[['u',1],[' − ',0],['v',1]],cd,16,f3);}
   // P3 scalar multiples
   {const G=graph($('g3'),{w:600,h:150,xmin:-4,xmax:6,ymin:-2,ymax:2.8,ticks:false}),V=G2(G),c='#d99a00';
    V.vec(-3.6,1.2,-1.6,2.2,c);V.lab(-2.9,2.45,'u',c);
